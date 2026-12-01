@@ -529,8 +529,13 @@ body:has(#app.land-shadow) nav.tabs{display:none}
 body:has(.player-page){padding-bottom:0}
 body:has(.player-page) nav.tabs{display:none}
 /* 原 96px 底垫是给 tab 留的，播放页无 tab 后清掉，悬浮条才能真正贴底 */
-.player-page{padding-bottom:0}
-.player-page .pfloat{margin:12px 16px calc(16px + env(safe-area-inset-bottom,0px));
+/* 让 #app 与 .player-page 形成完整 flex 高度链（仿 port-shadow 已验证写法） */
+body:has(.player-page) #app{display:flex;flex-direction:column;height:100vh;height:100dvh;
+  padding:0;margin:0;overflow:hidden}
+.player-page{flex:1;min-height:0;padding:0;margin:0;overflow:hidden}
+.player-page .plyrics{flex:1 1 0;min-height:0;height:0;max-height:none;overflow-y:auto}
+.player-page .pfloat{position:static;bottom:auto;
+  margin:12px 16px calc(16px + env(safe-area-inset-bottom,0px));
   flex:0 0 auto;z-index:5}
 
 </style>
