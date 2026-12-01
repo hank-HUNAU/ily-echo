@@ -537,6 +537,46 @@ body:has(.player-page) #app{display:flex;flex-direction:column;height:100vh;heig
   margin:12px 16px calc(16px + env(safe-area-inset-bottom,0px));
   flex:0 0 auto;z-index:5}
 
+
+/* ===== P1 三新页：练习 / 跟读 / 复盘（播放页二级，共用 PLR） ===== */
+/* 二级页同样全屏沉浸：不保留底部 tab 栏 */
+body:has(.p1-page){padding-bottom:0}
+body:has(.p1-page) nav.tabs{display:none}
+.p1-page{min-height:100dvh;padding:calc(10px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}
+.p1-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.p1-head a{color:var(--focus);text-decoration:none;font-size:14px}
+.p1-head b{font-size:17px}
+.p1-sec{max-width:720px;margin:0 auto}
+.p1-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.p1-card b{font-size:15px}
+.p1-card .zh{color:var(--sub);font-size:13px;margin-top:4px}
+.p1-hint{font-size:12px;color:var(--sub);margin:8px 0 4px}
+.p1-input{width:100%;min-height:64px;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink);resize:vertical}
+.p1-input:focus{border-color:var(--focus);outline:none}
+.p1-opt{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;
+  background:#fff;padding:11px 12px;margin-top:8px;font-family:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.p1-opt.on{border-color:var(--focus);background:var(--brandSoft)}
+.p1-opt.right{border-color:var(--brand);background:var(--brandSoft)}
+.p1-opt.wrong{border-color:var(--bad);background:#FCEBEB}
+.p1-btn{border:0;border-radius:999px;background:var(--focus);color:#fff;padding:12px 22px;
+  font-family:inherit;font-size:14px;cursor:pointer;margin-top:14px}
+.p1-btn.ghost{background:#fff;color:var(--focus);border:1px solid var(--focus)}
+.p1-snk{background:#263039;color:#fff;border-radius:12px;padding:11px 14px;margin-top:12px;font-size:13px}
+.p1-wave{background:#fff;border-radius:14px;border:1px solid var(--line);padding:14px;margin-top:12px;
+  font-family:ui-monospace,monospace;font-size:14px;line-height:2;color:var(--focus)}
+.p1-rec{width:64px;height:64px;border-radius:50%;background:var(--focus);color:#fff;border:0;
+  font-size:24px;cursor:pointer;display:block;margin:18px auto 0}
+.p1-rec.on{background:var(--bad)}
+.p1-list{font-size:13px;color:var(--ink);line-height:2}
+.p1-stat{display:flex;gap:12px}
+.p1-stat .p1-card{flex:1}
+@media (min-width:900px){
+  .p1-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;
+    max-width:1440px;margin:0 auto;padding:0 24px}
+  .p1-split>div{min-width:0}
+}
+
 </style>
 </head>
 <body data-page-node-id="fkACEsMfaEvRSAXz4FoagJ">
@@ -1073,6 +1113,9 @@ async function router(){
     renderLesson();
   }else if(h.startsWith('#/hard')) renderHard();
   else if(h.startsWith('#/cards')) renderCards();
+  else if(h.startsWith('#/practice')){ if(typeof renderPractice==='function') renderPractice(); else setTimeout(function(){ if(typeof renderPractice==='function') renderPractice(); },120); }
+  else if(h.startsWith('#/shadow')){ if(typeof renderShadow==='function') renderShadow(); else setTimeout(function(){ if(typeof renderShadow==='function') renderShadow(); },120); }
+  else if(h.startsWith('#/review')){ if(typeof renderReview==='function') renderReview(); else setTimeout(function(){ if(typeof renderReview==='function') renderReview(); },120); }
   else if(h.startsWith('#/player')) renderPlayer();
   else if(h.startsWith('#/listen')) renderListen();
   else if(h.startsWith('#/stats')) renderMe();      /* 旧地址兼容：#/stats 并入「我的」 */
@@ -2221,6 +2264,11 @@ async function renderPlayer(){
       <button class="${PLR.loop?'on':'off'}" data-act="plrloop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg><span>单句循环</span></button>
       <button class="${PLR.sub?'on':'off'}" data-act="plrsub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h2M11 12h2M15 12h2"/></svg><span>${PLR.sub?'有字幕':'无字幕'}</span></button>
     </div>
+    <div class="p1-entry" style="display:flex;justify-content:space-around;margin-top:6px">
+      <a href="#/practice?c=${PLR.cid}&n=${PLR.no}" style="color:var(--focus);font-size:12px;text-decoration:none">练习</a>
+      <a href="#/shadow?c=${PLR.cid}&n=${PLR.no}" style="color:var(--focus);font-size:12px;text-decoration:none">跟读</a>
+      <a href="#/review?c=${PLR.cid}&n=${PLR.no}" style="color:var(--focus);font-size:12px;text-decoration:none">复盘</a>
+    </div>
     <div class="pbar"><span id="pnow">${fmtDur(PLR.pos)}</span><div data-act="plrseek"><i id="pfill" style="width:${PLR.dur?Math.round(PLR.pos*100/PLR.dur):0}%"></i><b id="pknob" style="left:${PLR.dur?Math.round(PLR.pos*100/PLR.dur):0}%"></b></div><span>${fmtDur(PLR.dur)}</span></div>
     <div class="pfloat">
       <div class="pfmini" data-act="plrprev" aria-label="上一句">◀|</div>
@@ -2252,6 +2300,11 @@ async function renderPlayer(){
       <button class="${cached?'on':'off'}" data-act="plrcache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>已缓存</span></button>
       <button class="${PLR.loop?'on':'off'}" data-act="plrloop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg><span>单句循环</span></button>
       <button class="${PLR.sub?'on':'off'}" data-act="plrsub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h2M11 12h2M15 12h2"/></svg><span>${PLR.sub?'有字幕':'无字幕'}</span></button>
+    </div>
+    <div class="p1-entry" style="display:flex;justify-content:space-around;margin-top:6px">
+      <a href="#/practice?c=${PLR.cid}&n=${PLR.no}" style="color:var(--focus);font-size:12px;text-decoration:none">练习</a>
+      <a href="#/shadow?c=${PLR.cid}&n=${PLR.no}" style="color:var(--focus);font-size:12px;text-decoration:none">跟读</a>
+      <a href="#/review?c=${PLR.cid}&n=${PLR.no}" style="color:var(--focus);font-size:12px;text-decoration:none">复盘</a>
     </div>
     <div class="pbar"><span id="pnow">${fmtDur(PLR.pos)}</span><div data-act="plrseek"><i id="pfill" style="width:${PLR.dur?Math.round(PLR.pos*100/PLR.dur):0}%"></i><b id="pknob" style="left:${PLR.dur?Math.round(PLR.pos*100/PLR.dur):0}%"></b></div><span>${fmtDur(PLR.dur)}</span></div>
     <div class="pfloat">
@@ -2743,5 +2796,182 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 }
 </script>
+
+<script>
+/* ===== P1：练习 / 跟读 / 复盘（播放页二级页，共用 PLR，不重置播放状态） ===== */
+(function(){
+  var P1K='el2_p1';
+  function load(){ try{ return JSON.parse(localStorage.getItem(P1K)||'{}')||{}; }catch(e){ return {}; } }
+  function save(o){ try{ localStorage.setItem(P1K,JSON.stringify(o)); }catch(e){} }
+  function q(k){ return document.querySelector(k); }
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function head(title,back){
+    return '<div class="p1-head"><a href="'+back+'">‹ 返回播放</a><b>'+esc(title)+'</b><span style="width:56px"></span></div>';
+  }
+  function bodyOf(){
+    var ss=(window.PLR&&PLR.data&&PLR.data.sentences)||[];
+    return ss.slice(1);
+  }
+  function curSent(){
+    var b=bodyOf(), i=Math.max(1,Math.min(b.length,(window.PLR&&PLR.si)||1));
+    return b[i-1]||{en:'',zh:''};
+  }
+  function backHref(){ return '#/player?c='+(window.PLR&&PLR.cid||'nce2')+'&n='+(window.PLR&&PLR.no||1); }
+  /* 直接进 P1 页（无播放页前置）时，按路由参数补载 PLR.data；不写 PROG */
+  function ensureData(cb){
+    if(window.PLR&&PLR.data){ cb(); return; }
+    var q=(location.hash.split('?')[1]||''), m={};
+    q.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)m[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
+    var no=+(m.n||1), cid=m.c||'nce2';
+    var cat=null;
+    try{ cat=JSON.parse(localStorage.getItem('el2_catalog')||'null'); }catch(e){}
+    var c=(cat&&cat.courses||[]).filter(function(x){return x.id===cid;})[0]||{dataPat:'data/L{NN}.json',pad:2};
+    var path=(c.dataPat||'data/L{NN}.json').replace('{NN}',String(no).padStart(c.pad||2,'0'));
+    fetch(path,{cache:'force-cache'}).then(function(r){return r.json();}).then(function(d){
+      PLR.cid=cid; PLR.no=no; PLR.data=d; PLR.si=PLR.si||1; cb();
+    }).catch(function(){ location.hash='#/player?n=1'; });
+  }
+
+  /* —— 练习：听写 + 选择题 + 提交 + Snackbar + 查看解析 —— */
+  window.renderPractice=function(){
+    if(!window.PLR||!PLR.data){ ensureData(function(){ window.renderPractice(); }); return; }
+    var st=load(), key=(PLR.cid||'nce2')+':'+PLR.no, rec=st[key]||{};
+    /* 盲题按当前课号懒加载（直接进 #/practice 也要有选项） */
+    if(!st.blind){
+      fetch('blind_options.json',{cache:'force-cache'}).then(function(r){return r.json();}).then(function(all){
+        var d=all&&all[String(PLR.no)]; if(!d) return;
+        var s2=load(); s2.blind=d; save(s2); renderPractice();
+      }).catch(function(){});
+      st.blind={options:[],correctIdx:-1,q:''};
+    }
+    var s=curSent(), opts=(st.blind&&st.blind.options)||[];
+    var split=/(^|&)split=1/.test((location.hash.split('?')[1]||''));
+    var h='<div class="p1-page"><div class="p1-sec">'+head('练习 · L'+PLR.no,backHref());
+    if(split){ h+='</div><div class="p1-split"><div><div class="p1-card"><b>'+esc(PLR.data.title||('L'+PLR.no))+'</b>'+
+      '<div class="zh">'+esc(s.en)+'</div><div class="p1-hint">'+esc(s.zh||'')+'</div>'+
+      '<div class="p1-wave">'+esc(curSent().en)+'</div>'+
+      '<button class="p1-btn" data-act="p1playsent">▶ 播放本句</button></div></div><div>'; }
+    h+='<div class="p1-card"><b>听写</b><div class="zh">'+esc(s.zh||'')+'</div>'+
+       '<div class="p1-hint">输入你听到的英文句子</div>'+
+       '<textarea class="p1-input" id="p1dict" placeholder="Type what you hear…">'+esc(rec.dict||'')+'</textarea></div>';
+    h+='<div class="p1-card"><b>选择</b><div class="p1-hint">Why did the writer complain?</div>';
+    h+=opts.map(function(o,i){
+      var cls='p1-opt'+((rec.pick===i)?' on':'');
+      if(rec.submitted){ cls+=(i===st.blind.correctIdx)?' right':((i===rec.pick)?' wrong':''); }
+      return '<button class="'+cls+'" data-act="p1pick" data-i="'+i+'">'+esc(o)+'</button>';
+    }).join('')||'<div class="p1-hint">选择题加载中…</div>';
+    h+='<button class="p1-btn" data-act="p1submit">提交答案</button>';
+    if(rec.submitted){
+      var ok=(rec.pick===st.blind.correctIdx);
+      h+='<div class="p1-snk">'+(ok?'答对了！':'再听一遍试试')+'　<button class="p1-btn ghost" style="margin:0;padding:4px 12px" data-act="p1explain">查看解析 →</button></div>';
+      if(rec.showExplain) h+='<div class="p1-card"><b>解析</b><div class="zh">题干句 '+esc((st.blind.q)||'')+'。<br>正确项依据：'+esc((st.blind.evidence||[]).map(function(i){var x=bodyOf()[i-1];return x?x.en:'';}).join(' / '))+'</div></div>';
+    }
+    h+='</div>';
+    if(split) h+='</div></div>';
+    h+='</div></div>';
+    q('#app').innerHTML=h;
+    setTimeout(function(){ var el=q('#p1dict'); if(el&&!rec.dict) el.focus(); },60);
+  };
+
+  /* —— 跟读：原句 + 录音 + 双波形回听对照（不显示评分，学理评估口径） —— */
+  var REC=null,CHUNKS=[];
+  window.renderShadow=function(){
+    if(!window.PLR||!PLR.data){ ensureData(function(){ window.renderShadow(); }); return; }
+    var st=load(),key=(PLR.cid||'nce2')+':'+PLR.no,rec=st[key]||{},s=curSent();
+    var h='<div class="p1-page"><div class="p1-sec">'+head('跟读 · 第 '+PLR.si+' 句',backHref());
+    h+='<div class="p1-card"><b>'+esc(s.en)+'</b><div class="zh">'+esc(s.zh||'')+'</div></div>';
+    h+='<button class="p1-rec'+(REC&&REC.state==='recording'?' on':'')+'" data-act="p1rec" aria-label="录音">'+(REC&&REC.state==='recording'?'■':'●')+'</button>';
+    h+='<div class="p1-wave">原音　▁▃▅▇▅▃▁<br>录音　'+(rec.hasRec?'▁▂▆█▆▂▁':'—— 点上方录音 ——')+'</div>';
+    h+='<div class="p1-hint">回听对照：原音与你的录音并排听，不评分。</div>';
+    if(rec.hasRec) h+='<button class="p1-btn ghost" data-act="p1playmine">回听我的录音</button>';
+    h+='<button class="p1-btn" data-act="p1nextsent">下一句 →</button>';
+    h+='</div></div>';
+    q('#app').innerHTML=h;
+  };
+
+  /* —— 复盘：正确率 + 跟读回听 + 错题弱句 + 再练一次 —— */
+  window.renderReview=function(){
+    if(!window.PLR||!PLR.data){ ensureData(function(){ window.renderReview(); }); return; }
+    var st=load(),key=(PLR.cid||'nce2')+':'+PLR.no,rec=st[key]||{};
+    var done=Object.keys(st).filter(function(k){return st[k]&&st[k].submitted;}).length;
+    var right=Object.keys(st).filter(function(k){return st[k]&&st[k].submitted&&st[k].pick===((st.blind||{}).correctIdx);}).length;
+    var pct=done?Math.round(right*100/done):0;
+    var h='<div class="p1-page"><div class="p1-sec">'+head('复盘 · 第 '+PLR.no+' 课',backHref());
+    h+='<div class="p1-stat"><div class="p1-card"><b>正确率 '+pct+'%</b><div class="zh">'+right+' / '+done+' 题</div></div>'+
+       '<div class="p1-card"><b>跟读回听</b><div class="zh">'+(rec.hasRec?'已录音 · 可回听对照':'尚未录音')+'</div></div></div>';
+    h+='<div class="p1-card"><b>错题 / 弱句</b><div class="p1-list">'+
+       (done&&right<done?'· 本课错题（点「再练一次」回到对应句）':'· 暂无错题，继续保持')+'</div></div>';
+    h+='<button class="p1-btn" data-act="p1again">再练一次</button> '+
+       '<a class="p1-btn ghost" style="text-decoration:none;display:inline-block" href="#/listen">返回听单</a>';
+    h+='</div></div>';
+    q('#app').innerHTML=h;
+  };
+
+  /* —— 事件：挂在 document，与现有委托共存（用独立 act 前缀 p1） —— */
+  document.addEventListener('click',async function(e){
+    var el=e.target.closest('[data-act^="p1"]'); if(!el) return;
+    var act=el.dataset.act, st=load(), key=(window.PLR?(PLR.cid||'nce2')+':'+PLR.no:'nce2:1'), rec=st[key]||{};
+    if(act==='p1playsent'){
+      var ss=bodyOf(), cur=ss[(window.PLR&&PLR.si||1)-1]||{}, au=q('#au');
+      if(au&&cur.t){
+        var cat2=null; try{cat2=JSON.parse(localStorage.getItem('el2_catalog')||'null');}catch(e){}
+        var c2=(cat2&&cat2.courses||[]).filter(function(x){return x.id===(PLR.cid||'nce2');})[0]||{audioPat:'audio/L{NN}.mp3',pad:2};
+        var ap=(c2.audioPat||'audio/L{NN}.mp3').replace('{NN}',String(PLR.no).padStart(c2.pad||2,'0'));
+        au.src=/^audio\//.test(ap)?ap:'audio/'+ap; au.currentTime=cur.t; au.play();
+      }
+      return;
+    }
+    if(act==='p1pick'){
+      rec.pick=+el.dataset.i; st[key]=rec; save(st); renderPractice(); return;
+    }
+    if(act==='p1submit'){
+      var ta=q('#p1dict'); rec.dict=ta?ta.value.trim():''; rec.submitted=true; st[key]=rec; save(st); renderPractice(); return;
+    }
+    if(act==='p1explain'){ rec.showExplain=!rec.showExplain; st[key]=rec; save(st); renderPractice(); return; }
+    if(act==='p1rec'){
+      if(REC&&REC.state==='recording'){ REC.stop(); return; }
+      try{
+        var stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        CHUNKS=[]; REC=new MediaRecorder(stream);
+        REC.ondataavailable=function(ev){CHUNKS.push(ev.data);};
+        REC.onstop=function(){
+          stream.getTracks().forEach(function(t){t.stop();});
+          var blob=new Blob(CHUNKS,{type:REC.mimeType||'audio/webm'});
+          window.__p1RecBlob=blob;
+          rec.hasRec=true; st[key]=rec; save(st);
+          REC=null; renderShadow();
+        };
+        REC.start(); renderShadow();
+      }catch(err){ alert('麦克风不可用：'+err.message); }
+      return;
+    }
+    if(act==='p1playmine'){
+      var b=window.__p1RecBlob; if(!b) return;
+      var au=q('#au'); au.pause(); au.src=URL.createObjectURL(b); au.play(); return;
+    }
+    if(act==='p1nextsent'){
+      var b2=bodyOf(); PLR.si=Math.min(b2.length,(PLR.si||1)+1); PLR.pos=(b2[PLR.si-1]||{}).t||0; renderShadow(); return;
+    }
+    if(act==='p1again'){
+      var au2=q('#au'); if(au2){au2.pause(); if(PLR.playing)PLR.playing=false;}
+      location.hash=backHref(); return;
+    }
+  });
+
+  /* —— 首次进入播放页时确保盲题已载入（给练习页用） —— */
+  var _origRender=window.renderPlayer;
+  window.renderPlayer=function(){
+    var st=load();
+    if(!st.blind){
+      fetch('blind_options.json',{cache:'force-cache'}).then(function(r){return r.json();}).then(function(all){
+        var d=all&&all[String(window.PLR&&PLR.no||1)];
+        if(d){ var s2=load(); s2.blind=d; save(s2); }
+      }).catch(function(){});
+    }
+    return _origRender.apply(this,arguments);
+  };
+})();
+</script>
+
 </body>
 </html>
