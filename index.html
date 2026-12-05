@@ -706,7 +706,7 @@ else
 {
 const LS='el2_';
 const OFFSETS=[0.25,1,2,4,7,21,60];          // 7 轮复习（天）：6小时→1→2→4→7→21→60 天（11-21 定稿 60 天版）
-const STAGES=['盲听','精听','跟读'];      /* 11-23 用户定：删录音段，三段 + 学习完成卡 */
+const STAGES=['习题','逐句精听'];         /* 12-05 用户定：只保留习题(原盲听改名)+逐句精听(原精听)，删跟读 */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>(n<10?'0':'')+n;
@@ -748,6 +748,20 @@ function migrateProg(raw){
       raw.__v4=1;
     }
     raw._v=4;
+    /* 12-05 v5：两段流程——stage2(跟读) 直接完成；复习 revDone.s 从 2 段缩到 1 段 */
+    if(!raw.__v5){
+      for(const cid in raw.courses){ const c=raw.courses[cid];
+        if(!c||typeof c!=='object') continue;
+        for(const k in c){ const q=c[k];
+          if(!q||typeof q!=='object') continue;
+          if(q.stage===2) q.stage=STAGES.length;      /* 跟读已完成 → 完成卡 */
+          if(q.revDone && Array.isArray(q.revDone.s) && q.revDone.s.length>REV_STEPS.length){
+            q.revDone.s=q.revDone.s.slice(0,REV_STEPS.length);   /* 只留精听那一段 */
+          }
+        }
+      }
+      raw.__v5=1;
+    }
     return raw;
   }
   const inner={};
@@ -758,7 +772,10 @@ function migrateProg(raw){
   /* v4：再跑 stage 1↔2 互换（跟读↔精听）→ 盲听0/精听1/跟读2/录音3 */
   for(const k in inner){ const q=inner[k];
     if(typeof q.stage==='number'){ if(q.stage===1)q.stage=2; else if(q.stage===2)q.stage=1; } }
-  return {_v:4,__v4:1,courses:{[DEF_COURSE]:inner}};
+  /* v5：跟读段删除，stage2 → 完成卡 */
+  for(const k in inner){ const q=inner[k];
+    if(q&&q.stage===2) q.stage=STAGES.length; }
+  return {_v:4,__v4:1,__v5:1,courses:{[DEF_COURSE]:inner}};
 }
 let PROG=migrateProg(store.get());
 try{ store.set(PROG); }catch(e){}
@@ -778,12 +795,12 @@ function prog(no,cid){ const o=progOf(cid), k=String(no);
 /* ===== 复习 7 轮：本轮两段有效提取（11-23 删录音段后） =====
    revDone 只对「当前轮」有效，换轮自动重置；seen 记录精听已走过的句卡，跨会话保留。
    两段齐了才 reviews+1 —— 不允许「点一次就记账」。 */
-const REV_STEPS=['精听','跟读'];           /* 11-23：复习随首学改为两段 */
+const REV_STEPS=['逐句精听'];              /* 12-05：复习只保留逐句精听一段 */
 const REV_GRACE_MS=3*864e5;                    /* 3 天宽限内补做不算漏 */
 function revState(p){
   const r=(p.reviews||0)+1;
   if(!p.revDone||typeof p.revDone!=='object'||p.revDone.r!==r) p.revDone={r:r,s:[false,false],seen:{}};
-  if(!Array.isArray(p.revDone.s)||p.revDone.s.length!==REV_STEPS.length) p.revDone.s=[false,false];
+  if(!Array.isArray(p.revDone.s)||p.revDone.s.length!==REV_STEPS.length) p.revDone.s=REV_STEPS.map(function(){return false;});
   if(!p.revDone.seen||typeof p.revDone.seen!=='object') p.revDone.seen={};
   return p.revDone;
 }
@@ -1419,8 +1436,8 @@ function renderLesson(){
     renderStage();
     return;
   }
-  /* 11-25：横屏跟读照设计稿屏3重画；竖屏原样不动 */
-  const isShadowStep=(rev?cur===1:cur===2);
+  /* 12-05：跟读段已删，不再进入横屏/竖屏跟读外壳 */
+  const isShadowStep=false;
   if(isShadowStep && window.matchMedia('(orientation:landscape)').matches){
     $('#app').className='wrap land-shadow';
     $('#app').innerHTML=`<div class="khead"><span>跟读 · 全篇</span><a href="#/c/${curCourse()}">‹ 退出</a></div>
@@ -1435,12 +1452,11 @@ function renderLesson(){
     <h1 style="flex:1;min-width:0;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${(!rev&&cur>=STAGES.length)?'本课完成':`L${d.no} · ${esc(d.title)}`}</h1>
     <a class="tbBack" href="#/c/${curCourse()}">‹ 返回</a></div>
   <div class="tip">${esc(d.titleZh)} · ${d.sentences.length} 句 ${rev?`· 第 ${(p.reviews||0)+1} 轮`:''}</div>
-  <div class="stepper">${steps.map((s,i)=>{ const k=rev?i+1:i; return `<div class="st s${k} ${i===cur?'on':''}" data-act="jump" data-v="${i}">${s}</div>`; }).join('')}</div>
-  <div id="stage"></div>`;
+  <div id="stage"></div>`;   /* 12-05：用户不要步骤条 */
   $('#app').innerHTML=h;
   renderStage();
 }
-/* —— 屏 7：到期入口（盲听只在首学做一次，这里显示为已完成） —— */
+/* —— 屏 7：到期入口（习题只在首学做一次，这里显示为已完成） —— */
 function renderRevEntry(p,d){
   const round=(p.reviews||0)+1;
   const nd=nextDue(p);
@@ -1498,12 +1514,12 @@ function renderStage(){
   const step=rev?CUR.rstep:p.stage;
   if(rev){
     /* 复习两段：精听 → 跟读（无盲听、无难句补练） */
-    el.innerHTML=[stageIntensive,stageShadow][step]();
+    el.innerHTML=[stageIntensive][step]();   /* 12-05：复习只留逐句精听 */
   }else if(step>=STAGES.length){
     el.innerHTML=studyDoneCard();                /* 学习完成卡：三段走完的终点 */
     return;
   }else{
-    el.innerHTML=[stageBlind,stageIntensive,stageShadow][step]();
+    el.innerHTML=[stageBlind,stageIntensive][step]();   /* 12-05：首学两段 */
   }
   /* 盲听首学：渲染后自动启动无字播放（同一 phase 只启动一次） */
   if(!rev && step===0 && CUR.blind && CUR.blind.phase==='playing' && !CUR.blindStarted){
@@ -1685,7 +1701,7 @@ function stageBlind(){
     </div>
     ${B.showAnswer?`<div class="blind-reveal"><b>正确答案：${'ABC'[CUR.blindOpt.correctIdx]}</b> ${esc(CUR.blindOpt.options[CUR.blindOpt.correctIdx])}
       <div style="font-size:12px;color:var(--sub);margin-top:2px">${esc((CUR.blindOpt.zh||[])[CUR.blindOpt.correctIdx]||'')}</div></div>
-      <button class="btn" style="width:100%;margin-top:10px" data-act="blind2jingting">进入精听 →</button>`:
+      <button class="btn" style="width:100%;margin-top:10px" data-act="blind2jingting">进入逐句精听 →</button>`:
       `<button class="btn ghost sm" style="display:block;margin:12px auto 0" data-act="blindhint">显示中文提示</button>
        <div class="blind-hint" id="blindHint" style="display:none">${esc((d.question&&d.question.zh)||'')}</div>`}
   </div>`;
