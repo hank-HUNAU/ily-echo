@@ -1,0 +1,550 @@
+{
+  "groups": [
+    {
+      "id": "g1a",
+      "x": 0,
+      "y": 0,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i1a",
+          "kind": "topAppBar",
+          "label": "A Private Conversation",
+          "icon": "expand_more",
+          "variant": "filled",
+          "size": 412,
+          "icon2": "more_vert"
+        }
+      ]
+    },
+    {
+      "id": "g1b",
+      "x": 16,
+      "y": 64,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i1b",
+          "kind": "box",
+          "label": "Last week I went to the theatre.\nI had a very good seat.\nThe play was very interesting.",
+          "icon": "lyrics",
+          "variant": "outlined",
+          "size": 380,
+          "supporting": "逐句高亮上滚 · 当前句加粗"
+        }
+      ]
+    },
+    {
+      "id": "g1c",
+      "x": 16,
+      "y": 230,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i1c",
+          "kind": "linearProgress",
+          "label": "00:20 / 01:16",
+          "icon": null,
+          "variant": "filled",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "g1d",
+      "x": 16,
+      "y": 268,
+      "axis": "x",
+      "items": [
+        {
+          "id": "i1d1",
+          "kind": "iconButton",
+          "label": "",
+          "icon": "repeat_one",
+          "variant": "text",
+          "size": 56
+        },
+        {
+          "id": "i1d2",
+          "kind": "iconButton",
+          "label": "",
+          "icon": "ab",
+          "variant": "text",
+          "size": 56
+        },
+        {
+          "id": "i1d3",
+          "kind": "iconButton",
+          "label": "",
+          "icon": "closed_caption",
+          "variant": "text",
+          "size": 56
+        }
+      ]
+    },
+    {
+      "id": "g1e",
+      "x": 16,
+      "y": 330,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i1e",
+          "kind": "slider",
+          "label": "语速 0.5× ───●── 2.0×　当前 1.0×",
+          "icon": "speed",
+          "variant": "filled",
+          "size": 380,
+          "supporting": "变速不变调"
+        }
+      ]
+    },
+    {
+      "id": "g1f",
+      "x": 16,
+      "y": 420,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i1f",
+          "kind": "box",
+          "label": "AB 复读：A 00:20　B 00:28\n单句循环：第 3 句（1 / 3 遍）",
+          "icon": "loop",
+          "variant": "tonal",
+          "size": 380,
+          "supporting": "句级循环 + 区间循环"
+        }
+      ]
+    },
+    {
+      "id": "g1g",
+      "x": 16,
+      "y": 540,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i1g",
+          "kind": "bottomSheet",
+          "label": "精听控制\n上一句 / 播放 / 下一句 · 收藏 · 查看解析",
+          "icon": "tune",
+          "variant": "elevated",
+          "size": 380,
+          "supporting": "可上滑展开"
+        }
+      ]
+    },
+    {
+      "id": "g1h",
+      "x": 178,
+      "y": 780,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i1h",
+          "kind": "fab",
+          "label": "",
+          "icon": "play_arrow",
+          "variant": "filled",
+          "size": 56
+        }
+      ]
+    },
+    {
+      "id": "g2a",
+      "x": 0,
+      "y": 500,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i2a",
+          "kind": "topAppBar",
+          "label": "练习 · L1",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "size": 412,
+          "icon2": "help"
+        }
+      ]
+    },
+    {
+      "id": "g2b",
+      "x": 16,
+      "y": 564,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i2b",
+          "kind": "box",
+          "label": "听写：Last week I went to the theatre.",
+          "icon": "edit",
+          "variant": "tonal",
+          "size": 380,
+          "supporting": "输入你听到的英文"
+        }
+      ]
+    },
+    {
+      "id": "g2c",
+      "x": 16,
+      "y": 680,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i2c",
+          "kind": "textField",
+          "label": "输入听到的句子…",
+          "icon": null,
+          "variant": "filled",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "g2d",
+      "x": 16,
+      "y": 770,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i2d1",
+          "kind": "radio",
+          "label": "A  People behind him talked loudly.",
+          "icon": null,
+          "variant": "filled",
+          "size": 380
+        },
+        {
+          "id": "i2d2",
+          "kind": "radio",
+          "label": "B  The play was too long.",
+          "icon": null,
+          "variant": "filled",
+          "size": 380
+        },
+        {
+          "id": "i2d3",
+          "kind": "radio",
+          "label": "C  He could not find his seat.",
+          "icon": null,
+          "variant": "filled",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "g2e",
+      "x": 16,
+      "y": 970,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i2e",
+          "kind": "button",
+          "label": "提交答案",
+          "icon": null,
+          "variant": "filled",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "g2f",
+      "x": 16,
+      "y": 1040,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i2f",
+          "kind": "snackbar",
+          "label": "答对了！查看解析 →",
+          "icon": "check_circle",
+          "variant": "elevated",
+          "size": 380,
+          "supporting": "即时反馈 + 查看解析操作"
+        }
+      ]
+    },
+    {
+      "id": "g2g",
+      "x": 16,
+      "y": 1130,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i2g",
+          "kind": "box",
+          "label": "解析\nsentences[0] 是题干；正文 16 句\n主谓句型 · 一般过去时",
+          "icon": null,
+          "variant": "outlined",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "g3a",
+      "x": 0,
+      "y": 1000,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i3a",
+          "kind": "topAppBar",
+          "label": "跟读 · 第 3 句",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "size": 412
+        }
+      ]
+    },
+    {
+      "id": "g3b",
+      "x": 16,
+      "y": 1064,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i3b",
+          "kind": "card",
+          "label": "The play was very interesting.",
+          "icon": "record_voice_over",
+          "variant": "elevated",
+          "size": 380,
+          "supporting": "这出戏很有趣。"
+        }
+      ]
+    },
+    {
+      "id": "g3c",
+      "x": 16,
+      "y": 1200,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i3c",
+          "kind": "iconButton",
+          "label": "",
+          "icon": "mic",
+          "variant": "filled",
+          "size": 64
+        }
+      ]
+    },
+    {
+      "id": "g3d",
+      "x": 16,
+      "y": 1300,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i3d",
+          "kind": "box",
+          "label": "原音波形 ▁▃▅▇▅▃▁\n录音波形 ▁▂▆█▆▂▁\n（占位可视化，接口预留）",
+          "icon": "graphic_eq",
+          "variant": "outlined",
+          "size": 380,
+          "supporting": "双波形对比"
+        }
+      ]
+    },
+    {
+      "id": "g3e",
+      "x": 16,
+      "y": 1470,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i3e",
+          "kind": "snackbar",
+          "label": "相似度评分 82% · 再来一次",
+          "icon": "star",
+          "variant": "elevated",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "g3f",
+      "x": 16,
+      "y": 1550,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i3f",
+          "kind": "button",
+          "label": "下一句 →",
+          "icon": null,
+          "variant": "filled",
+          "size": 380
+        }
+      ]
+    },
+    {
+      "id": "g4a",
+      "x": 0,
+      "y": 1500,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i4a",
+          "kind": "topAppBar",
+          "label": "复盘 · 第 1 课",
+          "icon": "arrow_back",
+          "variant": "filled",
+          "size": 412
+        }
+      ]
+    },
+    {
+      "id": "g4b",
+      "x": 16,
+      "y": 1564,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i4b",
+          "kind": "card",
+          "label": "正确率 85%",
+          "icon": "check_circle",
+          "variant": "tonal",
+          "size": 380,
+          "supporting": "17 题中答对 14 题"
+        },
+        {
+          "id": "i4c",
+          "kind": "card",
+          "label": "跟读评分 82%",
+          "icon": "record_voice_over",
+          "variant": "elevated",
+          "size": 380,
+          "supporting": "3 句平均"
+        }
+      ]
+    },
+    {
+      "id": "g4d",
+      "x": 16,
+      "y": 1760,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i4d",
+          "kind": "box",
+          "label": "错题 / 弱句\n· L1-3  The play was very interesting.\n· L1-9  They did not pay any attention.",
+          "icon": "error_outline",
+          "variant": "outlined",
+          "size": 380,
+          "supporting": "点击直达对应句"
+        }
+      ]
+    },
+    {
+      "id": "g4e",
+      "x": 16,
+      "y": 1970,
+      "axis": "y",
+      "items": [
+        {
+          "id": "i4e",
+          "kind": "button",
+          "label": "再练一次",
+          "icon": null,
+          "variant": "filled",
+          "size": 380
+        },
+        {
+          "id": "i4f",
+          "kind": "button",
+          "label": "返回课程",
+          "icon": null,
+          "variant": "outlined",
+          "size": 380
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "pF1",
+      "name": "P0 播放页（音频底座）",
+      "x": 0,
+      "y": 0,
+      "w": 412,
+      "h": 892,
+      "place": "top"
+    },
+    {
+      "id": "pF2",
+      "name": "P1 练习 Practice",
+      "x": 492,
+      "y": 0,
+      "w": 412,
+      "h": 892,
+      "place": "top"
+    },
+    {
+      "id": "pF3",
+      "name": "P1 跟读 Shadowing",
+      "x": 984,
+      "y": 0,
+      "w": 412,
+      "h": 892,
+      "place": "top"
+    },
+    {
+      "id": "pF4",
+      "name": "P1 反馈 Review",
+      "x": 1476,
+      "y": 0,
+      "w": 412,
+      "h": 892,
+      "place": "top"
+    }
+  ],
+  "paletteKey": "custom",
+  "customPalette": {
+    "key": "nce2-green",
+    "label": "NCE2 冷灰绿",
+    "seed": "#0B8A5F",
+    "primary": "#0B8A5F",
+    "onPrimary": "#FFFFFF",
+    "primaryContainer": "#E6F7F0",
+    "onPrimaryContainer": "#08704D",
+    "inversePrimary": "#5DCAA5",
+    "secondary": "#10B981",
+    "secondaryContainer": "#E6F7F0",
+    "onSecondaryContainer": "#08704D",
+    "tertiary": "#8A5E22",
+    "tertiaryContainer": "#FBF1E3",
+    "onTertiary": "#FFFFFF",
+    "onTertiaryContainer": "#6B4716",
+    "error": "#B04A43",
+    "onError": "#FFFFFF",
+    "errorContainer": "#FCEBEB",
+    "onErrorContainer": "#8A2E28",
+    "surface": "#F4F6F8",
+    "onSurface": "#263039",
+    "surfaceContainerLow": "#FFFFFF",
+    "surfaceContainer": "#EDF1F4",
+    "surfaceContainerHigh": "#E4E9EE",
+    "surfaceContainerHighest": "#D9E0E6",
+    "onSurfaceVariant": "#5C6773",
+    "outline": "#E2E6EB",
+    "outlineVariant": "#CBD2D9",
+    "inverseSurface": "#263039",
+    "inverseOnSurface": "#F4F6F8"
+  },
+  "frame": "blank",
+  "platform": "web",
+  "title": "ily Echo · P0/P1 改造目标稿",
+  "brief": "P0 播放页：Top App Bar + 字幕 + 进度 + 单句循环/AB复读/字幕三操作 + 语速 Slider(0.5-2.0 不变调) + AB 区间显示 + 底部精听面板 + 播放 FAB。P1：练习(听写+选择题+提交+Snackbar+解析)、跟读(原句+录音+双波形+评分)、复盘(正确率/评分卡+错题列表+再练一次)。",
+  "dynamicColor": false,
+  "theme": {
+    "dark": false,
+    "bothModes": false,
+    "contrast": "standard",
+    "shape": "rounded",
+    "font": "roboto",
+    "emphasized": false,
+    "motion": "standard"
+  }
+}

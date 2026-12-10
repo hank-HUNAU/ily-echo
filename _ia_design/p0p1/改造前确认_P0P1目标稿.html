@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF1F4;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:#263039;padding:24px}
+h1{font-size:20px;margin:0 0 6px}
+.sub{color:#5C6773;font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(4,412px);gap:18px}
+.phone{width:412px;height:892px;background:#F4F6F8;border:1px solid #D7DDE4;border-radius:24px;
+  overflow:hidden;display:flex;flex-direction:column;position:relative}
+.lab{position:absolute;top:6px;left:10px;font-size:11px;color:#8A939C;z-index:3}
+.bar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:20px 14px 0;font-size:13px;color:#5C6773;flex:0 0 auto}
+.bar b{color:#263039;font-size:15px}
+.title{text-align:center;padding:4px 0 8px}
+.title b{display:block;font-size:18px}
+.title span{font-size:11.5px;color:#5C6773}
+.body{flex:1;min-height:0;overflow:hidden;padding:6px 18px}
+.new{outline:2px solid #0B8A5F;outline-offset:1px;border-radius:10px}
+.tag{position:absolute;right:8px;top:8px;background:#0B8A5F;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;z-index:4}
+.lyr{font-size:17px;line-height:1.55;color:#C0C6CC;margin-top:12px}
+.lyr.now{font-size:21px;font-weight:700;color:#263039;border-left:3px solid #10B981;padding-left:10px;margin-left:-3px}
+.opts{display:flex;justify-content:space-around;margin-top:14px}
+.opt{text-align:center;font-size:11px;color:#5C6773}
+.opt i{display:block;width:34px;height:34px;border-radius:50%;border:1.5px solid #E2E6EB;margin:0 auto 4px;line-height:32px;font-style:normal;font-size:15px;color:#0B8A5F}
+.track{height:4px;background:#E3E5E8;border-radius:2px;margin-top:12px;position:relative}
+.track i{position:absolute;left:0;top:0;height:4px;width:28%;background:#10B981;border-radius:2px}
+.track b{position:absolute;left:28%;top:-5px;width:14px;height:14px;border-radius:50%;background:#10B981;border:2.5px solid #fff;margin-left:-7px}
+.trow{display:flex;justify-content:space-between;font-size:11px;color:#6C757D;margin-top:5px}
+.slider{margin-top:14px;padding:10px 12px;background:#fff;border-radius:12px;font-size:12px}
+.slider .line{height:4px;background:#E3E5E8;border-radius:2px;margin-top:8px;position:relative}
+.slider .line:after{content:"";position:absolute;left:50%;top:-5px;width:14px;height:14px;border-radius:50%;background:#0B8A5F}
+.ab{margin-top:12px;padding:10px 12px;background:#E6F7F0;border-radius:12px;font-size:12px;color:#08704D}
+.sheet{margin-top:18px;background:#fff;border-radius:18px 18px 0 0;padding:14px 16px;box-shadow:0 -2px 8px rgba(0,0,0,.05)}
+.fab{width:56px;height:56px;border-radius:50%;background:#0B8A5F;color:#fff;display:flex;align-items:center;justify-content:center;margin:14px auto 0;font-size:22px}
+.tabs{height:66px;border-top:1px solid #E2E6EB;display:flex;justify-content:space-around;align-items:center;background:#fff;font-size:10px;color:#5C6773;flex:0 0 auto}
+.tabs .on{color:#0B8A5F;font-weight:600}
+.card{background:#fff;border:1px solid #E2E6EB;border-radius:14px;padding:12px;margin-top:12px;font-size:13px}
+.field{margin-top:14px;background:#fff;border:1.5px solid #E2E6EB;border-radius:14px;padding:12px;font-size:13px;color:#8A939C}
+.radio{margin-top:10px;background:#fff;border:1px solid #E2E6EB;border-radius:12px;padding:10px 12px;font-size:12.5px}
+.btn{margin-top:14px;background:#0B8A5F;color:#fff;border-radius:999px;padding:11px;text-align:center;font-size:13px}
+.snk{margin-top:14px;background:#263039;color:#fff;border-radius:12px;padding:10px 12px;font-size:12px}
+.wave{background:#fff;border-radius:12px;padding:12px;margin-top:12px;font-size:12px;line-height:2}
+.wave b{color:#0B8A5F;letter-spacing:2px}
+</style></head><body>
+<h1>P0 / P1 改造目标稿（确认后才动代码）</h1>
+<div class="sub">绿框＝新增控件。手机单列 412×892；桌面 ≥900px 时播放页与练习页并排（另在方案中说明）。</div>
+<div class="grid">
+
+<!-- P0 播放页 -->
+<div class="phone"><div class="lab">P0 播放页</div>
+ <div class="bar"><span>⌄</span><b>A Private Conversation</b><span>···</span></div>
+ <div class="title"><b>A Private Conversation</b><span>新概念英语 2 · L1 · 参考 A1</span></div>
+ <div class="body">
+  <div class="lyr">I had a very good seat.</div>
+  <div class="lyr now">The play was very interesting.</div>
+  <div class="lyr">I did not enjoy it.</div>
+  <div class="opts new">
+   <div class="opt"><i>↻¹</i>单句循环</div><div class="opt"><i>A⇄B</i>AB复读</div><div class="opt"><i>▤</i>字幕</div>
+  </div>
+  <div class="track new"><i></i><b></b></div><div class="trow"><span>00:20</span><span>01:16</span></div>
+  <div class="slider new"><b>语速 0.5× — 1.0× — 2.0×</b><div class="line"></div></div>
+  <div class="ab new">单句循环：第 3 句（1/3 遍）　AB：A 00:20 · B 00:28</div>
+  <div class="sheet new"><b>精听控制</b><div style="display:flex;justify-content:space-around;margin-top:10px;font-size:18px;color:#0B8A5F"><span>◀</span><span>★</span><span>▶</span><span>▶|</span></div></div>
+  <div class="fab">▶</div>
+ </div>
+ <div class="tabs"><span>课程</span><span>难句</span><span class="on">听单</span><span>卡片</span><span>我的</span></div>
+</div>
+
+<!-- P1 练习 -->
+<div class="phone"><div class="lab">P1 练习</div>
+ <div class="bar"><span>‹</span><b>练习 · L1</b><span>?</span></div>
+ <div class="body">
+  <div class="card"><b>听写</b><div style="color:#5C6773;margin-top:4px">Last week I went to the theatre.</div></div>
+  <div class="field">输入你听到的英文…</div>
+  <div class="radio">A　People behind him talked loudly.</div>
+  <div class="radio">B　The play was too long.</div>
+  <div class="radio">C　He could not find his seat.</div>
+  <div class="btn">提交答案</div>
+  <div class="snk">答对了！　查看解析 →</div>
+  <div class="card">解析：sentences[0] 是题干；正文 16 句</div>
+ </div>
+ <div class="tabs"><span>课程</span><span>难句</span><span class="on">听单</span><span>卡片</span><span>我的</span></div>
+</div>
+
+<!-- P1 跟读 -->
+<div class="phone"><div class="lab">P1 跟读</div>
+ <div class="bar"><span>‹</span><b>跟读 · 第 3 句</b><span></span></div>
+ <div class="body">
+  <div class="card"><b>The play was very interesting.</b><div style="color:#5C6773;margin-top:4px">这出戏很有趣。</div></div>
+  <div style="text-align:center;margin-top:22px"><div style="width:64px;height:64px;border-radius:50%;background:#0B8A5F;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:26px">●</div></div>
+  <div class="wave">原音　<b>▁▃▅▇▅▃▁</b><br>录音　<b>▁▂▆█▆▂▁</b><div style="color:#8A939C;font-size:11px">占位可视化 · 接口预留</div></div>
+  <div class="snk">相似度评分 82% · 再来一次</div>
+  <div class="btn">下一句 →</div>
+ </div>
+ <div class="tabs"><span>课程</span><span>难句</span><span class="on">听单</span><span>卡片</span><span>我的</span></div>
+</div>
+
+<!-- P1 复盘 -->
+<div class="phone"><div class="lab">P1 复盘</div>
+ <div class="bar"><span>‹</span><b>复盘 · 第 1 课</b><span></span></div>
+ <div class="body">
+  <div class="card"><b>正确率 85%</b><div style="color:#5C6773;margin-top:4px">17 题答对 14 题</div></div>
+  <div class="card"><b>跟读评分 82%</b><div style="color:#5C6773;margin-top:4px">3 句平均</div></div>
+  <div class="wave"><b>错题 / 弱句</b><br>· L1-3　The play was very interesting.<br>· L1-9　They did not pay any attention.</div>
+  <div class="btn">再练一次</div>
+  <div class="btn" style="background:#fff;color:#0B8A5F;border:1px solid #0B8A5F">返回课程</div>
+ </div>
+ <div class="tabs"><span>课程</span><span>难句</span><span class="on">听单</span><span>卡片</span><span>我的</span></div>
+</div>
+
+</div></body></html>

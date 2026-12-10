@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF1F4;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:#263039;padding:24px}
+h1{font-size:21px;margin-bottom:6px}
+.sub{color:#5C6773;font-size:13px;margin-bottom:20px}
+.row{display:flex;gap:24px;align-items:flex-start;margin-bottom:26px}
+.lab{font-size:14px;font-weight:700;color:#0B8A5F;margin-bottom:10px}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.st{background:#fff;border:1px solid #E2E6EB;border-radius:14px;padding:14px 18px;min-width:150px;
+  display:flex;flex-direction:column;gap:6px}
+.st.dropped{background:#F4F6F8;border-style:dashed;color:#8A939C;text-decoration:line-through}
+.st b{font-size:15px}
+.st span{font-size:11.5px;color:#5C6773}
+.arw{color:#0B8A5F;font-size:18px}
+.card{background:#fff;border:1px solid #E2E6EB;border-radius:16px;padding:16px;max-width:620px}
+.card b{font-size:15px;display:block;margin-bottom:8px}
+.card .zh{font-size:12.5px;color:#5C6773;line-height:1.7}
+.pill{display:inline-block;background:#E6F7F0;color:#08704D;border-radius:999px;padding:3px 10px;font-size:11px;margin-right:6px}
+.del{background:#FCEBEB;color:#8A2E28}
+.bar{display:flex;gap:8px;margin-top:10px}
+.bar div{height:6px;border-radius:3px;background:#EDF1F4;flex:1}
+.bar div.on{background:#0B8A5F}
+.bar div.gone{background:#D9E0E6}
+</style></head><body>
+<h1>两段流程改造 · 确认图</h1>
+<div class="sub">v4.2 基线：三段流程（盲听→精听→跟读）+ 学习完成卡。按用户定案改为两段，复习缩成一段，进度自动迁移。</div>
+
+<div class="row"><div>
+  <div class="lab">① 首学流程（v4.2 现状 → 改造后）</div>
+  <div class="flow">
+    <div class="st"><b>盲听</b><span>题干 + 3 选项</span></div><div class="arw">→</div>
+    <div class="st"><b>精听</b><span>Anki 句卡</span></div><div class="arw">→</div>
+    <div class="st dropped"><b>跟读</b><span>7 行窗口</span></div><div class="arw">→</div>
+    <div class="st"><b>完成卡</b><span>学习完成</span></div>
+  </div>
+  <div class="flow" style="margin-top:14px">
+    <div class="st" style="border-color:#0B8A5F"><b>习题</b><span>原盲听改名 · 题干+3选项</span></div><div class="arw">→</div>
+    <div class="st" style="border-color:#0B8A5F"><b>逐句精听</b><span>原精听 · Anki 句卡</span></div><div class="arw">→</div>
+    <div class="st"><b>完成卡</b><span>不变</span></div>
+  </div>
+  <div class="bar"><div class="on"></div><div class="on"></div><div class="gone"></div></div>
+</div></div>
+
+<div class="row"><div>
+  <div class="lab">② 复习流程（两段 → 一段）</div>
+  <div class="flow">
+    <div class="st dropped"><b>精听</b><span>复习段1</span></div><div class="arw">→</div>
+    <div class="st dropped"><b>跟读</b><span>复习段2</span></div>
+  </div>
+  <div class="flow" style="margin-top:14px">
+    <div class="st" style="border-color:#0B8A5F"><b>逐句精听</b><span>复习唯一一段</span></div><div class="arw">→</div>
+    <div class="st"><b>本轮完成</b><span>7 轮时间轴不变</span></div>
+  </div>
+</div></div>
+
+<div class="row"><div>
+  <div class="lab">③ 进度自动迁移（无数据丢失）</div>
+  <div class="card">
+    <b>迁移规则</b>
+    <div class="zh">
+      <span class="pill">stage 0 盲听 → 0 习题</span>
+      <span class="pill">stage 1 精听 → 1 逐句精听</span>
+      <span class="pill">stage 2 跟读 → 2 完成卡</span><br><br>
+      用新标记 <code>__v5</code> 幂等执行一次；旧 <code>__v4</code> 数据原样保留。
+      已完成 7 轮复习的记录、难句收藏、学习时长统计不动。
+    </div>
+  </div>
+</div></div>
+
+<div class="row"><div>
+  <div class="lab">④ 步骤条与文案</div>
+  <div class="card">
+    <b>顶部透明步骤条</b>
+    <div class="zh">
+      首学：<code>习题 · 逐句精听</code>（2 段）<br>
+      复习：<code>逐句精听</code>（1 段）<br>
+      完成卡与到期入口文案同步更新；v4.2 视觉令牌（冷灰 + 品牌绿）不变。
+    </div>
+  </div>
+</div></div>
+</body></html>

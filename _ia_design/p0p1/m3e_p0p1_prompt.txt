@@ -1,0 +1,91 @@
+请用 Material 3 Expressive 的设计实现ily Echo · P0/P1 改造目标稿。P0 播放页：Top App Bar + 字幕 + 进度 + 单句循环/AB复读/字幕三操作 + 语速 Slider(0.5-2.0 不变调) + AB 区间显示 + 底部精听面板 + 播放 FAB。P1：练习(听写+选择题+提交+Snackbar+解析)、跟读(原句+录音+双波形+评分)、复盘(正确率/评分卡+错题列表+再练一次)。
+目标为竖屏手机（412×892dp），只做浅色模式。
+实现目标是 Web（在浏览器中运行的应用）。
+下面的屏幕结构是传达意图的草图，不是最终规格。不要把它当静态图片照搬，而要做成这类应用通常应具备的功能齐全、真正可用的成品。
+
+## 配色
+主题为 NCE2 冷灰绿 系。请在Material 3 的浅色配色方案中设置以下颜色，UI 的所有颜色都通过这些角色引用。
+- primary #0B8A5F / onPrimary #FFFFFF / primaryContainer #E6F7F0 / onPrimaryContainer #08704D
+- secondary #10B981 / secondaryContainer #E6F7F0 / onSecondaryContainer #08704D / tertiaryContainer #FBF1E3 / onTertiaryContainer #6B4716
+- surface #F4F6F8 / surfaceContainerLow #FFFFFF / surfaceContainer #EDF1F4 / surfaceContainerHigh #E4E9EE / surfaceContainerHighest #D9E0E6
+- onSurface #263039 / onSurfaceVariant #5C6773 / outline #E2E6EB / outlineVariant #CBD2D9
+- inverseSurface #263039 / inverseOnSurface #F4F6F8 / inversePrimary #5DCAA5
+- error #B04A43 / onError #FFFFFF / errorContainer #FCEBEB / onErrorContainer #8A2E28
+
+## 形状、字体与动效
+- 圆角沿用 M3 Expressive 的默认值（按钮为胶囊形，卡片 20dp，对话框 28dp）。
+- 字体使用 Roboto。排版使用 M3 的标准字重。
+- 动效使用 MotionScheme.standard()：屏幕过渡和状态变化平滑、不回弹。
+
+## 屏幕结构
+共有 4 个屏幕：“P0 播放页（音频底座）”、“P1 练习 Practice”、“P1 跟读 Shadowing”、“P1 反馈 Review”。
+
+“P0 播放页（音频底座）”屏幕从上到下依次如下（重叠的组件会特别说明）：
+- 上部放置标题为“A Private Conversation”的顶部应用栏，左侧是 expand_more，右侧是 more_vert 图标按钮。
+- 上部放置380×220dp 的容器框（背景 surfaceContainerLow，圆角 28dp）。
+  - 容器框内部叠放以下内容（以容器为背景，下列组件绘制在其前面，位置为容器内的相对位置）：
+    - 下部放置线性进度条（不确定进度）。
+- 中部靠左放置由 repeat_one、ab、closed_caption 图标按钮相连组成的按钮组（部分覆盖在容器框之上，绘制在前面）。
+- 中部放置滑块（初始值 40%）。
+- 中部放置380×220dp 的容器框（背景 surfaceContainerLow，圆角 28dp）。
+- 中部放置标题为“练习 · L1”的顶部应用栏，左侧是 arrow_back，右侧是 help 图标按钮（部分覆盖在容器框、底部面板之上，绘制在前面）。
+- 中部放置380×320dp 的底部面板（顶部带拖动条，背景 surfaceContainerLow，上方圆角 28dp）（部分覆盖在容器框之上，绘制在前面）。
+  - 底部面板内部叠放以下内容（以容器为背景，下列组件绘制在其前面，位置为容器内的相对位置）：
+    - 中部放置380×220dp 的容器框（背景 surfaceContainerLow，圆角 28dp）。
+      - 容器框内部叠放以下内容（以容器为背景，下列组件绘制在其前面，位置为容器内的相对位置）：
+        - 中部放置标签为“输入听到的句子…”的填充文本输入框。
+    - 下部居中放置play_arrow 图标的填充 FAB。
+- 下部居中放置由“A  People behind him talked loudly.”“B  The play was too long.”“C  He could not find his seat.”这 3 个按钮横向相连组成的按钮组（填充）（部分覆盖在底部面板之上，绘制在前面）。
+
+“P1 练习 Practice”屏幕目前为空。
+
+“P1 跟读 Shadowing”屏幕目前为空。
+
+“P1 反馈 Review”屏幕目前为空。
+
+放在屏幕之外的组件（公共部件或参考）：
+- 首先放置“提交答案”的填充按钮（宽 380dp）。
+- 其下方放置标题为“跟读 · 第 3 句”的顶部应用栏，左侧是 arrow_back 图标按钮（部分覆盖在“提交答案”按钮、“答对了！查看解析 →”消息条之上，绘制在前面）。
+- 其下方放置“答对了！查看解析 →”消息条（带“即时反馈 + 查看解析操作”操作）。
+- 其下方放置浮起卡片。顶部是record_voice_over 图标的占位图片，标题“The play was very interesting.”，正文“这出戏很有趣。”（部分覆盖在容器框之上，绘制在前面）。
+- 其下方放置380×220dp 的容器框（背景 surfaceContainerLow，圆角 28dp）。
+  - 容器框内部叠放以下内容（以容器为背景，下列组件绘制在其前面，位置为容器内的相对位置）：
+    - 中部靠左放置mic 图标的填充图标按钮（64dp）。
+- 其下方放置380×220dp 的容器框（背景 surfaceContainerLow，圆角 28dp）。
+  - 容器框内部叠放以下内容（以容器为背景，下列组件绘制在其前面，位置为容器内的相对位置）：
+    - 下部放置“相似度评分 82% · 再来一次”消息条。
+- 其下方放置标题为“复盘 · 第 1 课”的顶部应用栏，左侧是 arrow_back 图标按钮（部分覆盖在“下一句 →”按钮之上，绘制在前面）。
+- 其下方放置“下一句 →”的填充按钮（宽 380dp）。
+- 其下方放置由“正确率 85%”(色调)“跟读评分 82%”(浮起)这 2 个按钮横向相连组成的按钮组。
+  - 卡片组内部叠放以下内容（以容器为背景，下列组件绘制在其前面，位置为容器内的相对位置）：
+    - 中部放置380×220dp 的容器框（背景 surfaceContainerLow，圆角 28dp）。
+- 其下方放置由“再练一次”(填充)“返回课程”(描边)这 2 个按钮横向相连组成的按钮组（部分覆盖在卡片组之上，绘制在前面）。
+
+## 各组件的样式
+以下是所用组件的参考。数值均为 M3 Expressive 的标准值，能用标准组件实现的就交给标准组件，并可根据内容适当调整。
+- 顶部应用栏：高 64dp，背景为 surface。标题用 titleLarge，左右图标按钮 48dp。滚动时变为 surfaceContainer 的标准行为即可。
+- 容器框：只是带指定背景色和圆角的容器，作为叠放在其上的组件的背景，本身没有任何行为。
+- 线性进度条：使用指定的轨道粗细（未指定则为 4dp）和圆形端帽。指定波浪形时使用 M3 Expressive 的 wavy 样式。轨道为 secondaryContainer，进度为 primary。
+- 图标按钮：默认 56dp 圆形（M3 的 M 尺寸）；指定了尺寸的按 M3 尺寸（XS 32dp / S 40dp / M 56dp / L 96dp / XL 136dp）实现，图标也取该尺寸。按指定使用填充／色调／描边／标准样式。相连的图标按钮组实现为 Connected button group。
+- 滑块：M3 Expressive 的粗轨道（高 16dp）和竖长手柄（宽 4dp、高 44dp）。手柄左侧为 primary，右侧为 secondaryContainer。可拖动改变数值。
+- 底部面板：做成从底部滑出的模态底部面板（ModalBottomSheet），顶部居中放拖动条，使用指定的背景色和上方圆角，下方保持直角。
+- FAB：常规 56dp、圆角 16dp；大尺寸 96dp、圆角 28dp；小尺寸 40dp、圆角 12dp。色调用 primaryContainer，填充用 primary。距屏幕边缘 16dp 悬浮，阴影为 Level 3。
+- 文本输入框：高 56dp。描边样式圆角 16dp、边框为 outline；填充样式背景为 surfaceContainerHighest 并带下划线。聚焦时标签上浮，边框变为 2dp 的 primary。辅助文本用 bodySmall 显示在下方。
+- 单选按钮：20dp 圆形。选中时为 primary 的圆环加中心圆点，未选中为 onSurfaceVariant 圆环。同一组内只能选一个。标签在右侧，用 bodyLarge。
+- 按钮：中号，高 56dp，完全圆角（胶囊形）。填充用 primary，色调用 secondaryContainer，描边用 1dp 的 outline 边框。横向相连的按钮组以 3dp 间距排列，只把相邻的内侧圆角缩小到 8dp，外侧保持圆角（M3 Expressive 的 Connected button group）。指定了高度的按钮遵循 M3 尺寸（XS 32dp / S 40dp / M 56dp / L 96dp / XL 136dp）：左右内边距、文字和图标取该尺寸的值，圆角为高度的一半。
+- 消息条：高 48dp，圆角 8dp，背景为 inverseSurface，文字为 inverseOnSurface。操作为 inversePrimary 的文字按钮。显示在距屏幕底部 16dp 处，数秒后消失。
+- 卡片：圆角 20dp。图片区域按每张卡片的描述放在顶部、底部、左侧、右侧或作为整卡背景（背景时从文字一侧加渐变遮罩：浅色文字用黑色，深色文字用白色）。图片保持宽高比并居中裁剪以填满区域。填充用 surfaceContainerHighest，浮起用 surfaceContainerLow 加 Level 1 阴影，描边用 1dp 的 outlineVariant 边框。标题用 titleMedium，正文用 bodyMedium。内边距 20dp，标题与正文间距 4dp，图片与文字间距 12dp。
+
+## 整体原则
+- 先根据屏幕目的判断这是什么类型的应用，并实现该类应用通常应有的功能（新建、列表、详情、编辑、删除、搜索、设置等，视情况而定），即使草图中没有画出。
+- 把数据当作真实数据处理：用户创建的数据要持久化到浏览器（IndexedDB 等），重新加载后仍保留。不要放入虚拟或示例数据，没有数据时显示空状态提示。校验输入，删除和失败要有适当的确认或提示。
+- 草图没有写明的行为，根据屏幕目的和组件标签补全。未指定行为的按钮或项目要实现与其标签相符的操作（保存、发送、打开详情页等），不要什么都不做。
+- 布局只需保持意图（顺序、分组、相对位置），尺寸和间距可根据内容调整。若在真机上会出问题，宁可能用也不要死守草图。
+- 组件使用 Material Web 的标准组件，库里已有的组件不要自行绘制。
+- 颜色必须通过上面配色方案的角色名（primary、surfaceContainer 等）引用，不要写死颜色值。
+- 屏幕边缘留 16dp，组件之间 8〜16dp，排版使用 M3 的字体样式（titleLarge、bodyMedium 等）。
+- 写明“横向排成一行”的组件必须放进同一个 Row（横向容器）并在同一行显示，不要竖着堆叠或换行。行高以最高的组件为准，其余组件垂直居中。
+- 写明“内部叠放”的组件要绘制在该容器（容器框或卡片）之上（以容器为背景的 Box）。这种叠放是有意为之，不要因布局原因拆开或调整顺序。前后关系按描述顺序，后写的在前面。
+- 可点击的组件加涟漪和轻微缩放反馈。“返回”反向播放进入时的过渡动画，系统返回手势／返回键也要做同样的效果。
+- 图标使用 Material Symbols Rounded。
+- 不需要在浏览器上验证。实现完成后运行 production build 并提供其输出作为交付物。
