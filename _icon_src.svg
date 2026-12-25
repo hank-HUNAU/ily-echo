@@ -1,34 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- 橙红圆底 #E87864 -->
-  <circle cx="256" cy="256" r="256" fill="#E87864"/>
-  <!-- 白色耳机头梁 -->
-  <path d="M168 286 A88 138 0 0 1 344 286" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
-  <!-- 黄色耳垫圆 #F8C955（在耳罩外侧） -->
-  <circle cx="132" cy="330" r="50" fill="#F8C955"/>
-  <circle cx="380" cy="330" r="50" fill="#F8C955"/>
-  <!-- 深蓝耳罩 #2E4056 -->
-  <rect x="150" y="256" width="48" height="146" rx="24" fill="#2E4056"/>
-  <rect x="314" y="256" width="48" height="146" rx="24" fill="#2E4056"/>
-  <!-- 翻开的书（参考图2 的分栏格栅元素，用整体配色：白页 + 深蓝格栅） -->
-  <g>
-    <path d="M256 236 C236 226 216 226 200 230 L200 336 C216 332 236 334 256 346 Z" fill="#FFFFFF"/>
-    <path d="M256 236 C276 226 296 226 312 230 L312 336 C296 332 276 334 256 346 Z" fill="#FFFFFF"/>
-    <g stroke="#2E4056" stroke-width="3" stroke-linecap="round" opacity=".92">
-      <!-- 左页竖分栏 -->
-      <line x1="219" y1="231" x2="219" y2="332"/>
-      <line x1="237" y1="230" x2="237" y2="336"/>
-      <!-- 右页竖分栏 -->
-      <line x1="275" y1="230" x2="275" y2="336"/>
-      <line x1="293" y1="231" x2="293" y2="332"/>
-      <!-- 横格线 -->
-      <line x1="204" y1="256" x2="250" y2="256"/>
-      <line x1="204" y1="282" x2="250" y2="282"/>
-      <line x1="204" y1="308" x2="250" y2="308"/>
-      <line x1="262" y1="256" x2="308" y2="256"/>
-      <line x1="262" y1="282" x2="308" y2="282"/>
-      <line x1="262" y1="308" x2="308" y2="308"/>
+  <defs>
+    <clipPath id="sq"><rect x="0" y="0" width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <!-- 珊瑚红底（图1主色 #E87864） -->
+    <rect x="0" y="0" width="512" height="512" fill="#E87864"/>
+    <!-- 白色耳机头梁（图1） -->
+    <path d="M136 292 A120 150 0 0 1 376 292" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="butt"/>
+    <!-- 暖黄耳垫圆 #F8C955（在深蓝耳罩外侧，图1） -->
+    <circle cx="132" cy="326" r="48" fill="#F8C955"/>
+    <circle cx="380" cy="326" r="48" fill="#F8C955"/>
+    <!-- 深蓝耳罩竖条 #2E4056（图1） -->
+    <rect x="118" y="252" width="34" height="132" rx="17" fill="#2E4056"/>
+    <rect x="360" y="252" width="34" height="132" rx="17" fill="#2E4056"/>
+
+    <!-- 两耳罩之间：三本叠放的书（图2形态，书脊朝左 U 形），配色统一为白/深蓝/暖黄 -->
+    <g stroke-linejoin="round">
+      <!-- 第 1 本（上）：书脊暖黄 -->
+      <path d="M210 230 L322 230 L322 268 L210 268 A19 19 0 0 1 210 230 Z" fill="#FFFFFF" stroke="#2E4056" stroke-width="5"/>
+      <path d="M210 230 A19 19 0 0 0 210 268" fill="none" stroke="#F8C955" stroke-width="9" stroke-linecap="round"/>
+      <line x1="212" y1="242" x2="312" y2="242" stroke="#2E4056" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="212" y1="256" x2="312" y2="256" stroke="#2E4056" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- 第 2 本（中）：书脊深蓝 -->
+      <path d="M210 274 L322 274 L322 312 L210 312 A19 19 0 0 1 210 274 Z" fill="#FFFFFF" stroke="#2E4056" stroke-width="5"/>
+      <path d="M210 274 A19 19 0 0 0 210 312" fill="none" stroke="#2E4056" stroke-width="9" stroke-linecap="round"/>
+      <line x1="212" y1="286" x2="312" y2="286" stroke="#2E4056" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="212" y1="300" x2="312" y2="300" stroke="#2E4056" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- 第 3 本（下）：书脊暖黄 -->
+      <path d="M210 318 L322 318 L322 356 L210 356 A19 19 0 0 1 210 318 Z" fill="#FFFFFF" stroke="#2E4056" stroke-width="5"/>
+      <path d="M210 318 A19 19 0 0 0 210 356" fill="none" stroke="#F8C955" stroke-width="9" stroke-linecap="round"/>
+      <line x1="212" y1="330" x2="312" y2="330" stroke="#2E4056" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="212" y1="344" x2="312" y2="344" stroke="#2E4056" stroke-width="3.5" stroke-linecap="round"/>
     </g>
-    <!-- 书脊 -->
-    <line x1="256" y1="236" x2="256" y2="346" stroke="#2E4056" stroke-width="4" stroke-linecap="round"/>
   </g>
 </svg>
