@@ -3,7 +3,7 @@
    关键：media element seek 依赖 HTTP Range——缓存命中的音频响应必须手工切片成 206，
    否则离线播放无法定位（本地无 Range 的 SimpleHTTPRequestHandler 已实测假阴性）。
    完整版应用（两段流程/排程/复习）回溯：git tag v4.3-full。 */
-const SHELL='pe-shell-v5.4';
+const SHELL='pe-shell-v5.5';
 const DATA='pe-data-v5';
 const AUDIO='pe-audio-v5';
 const SHELL_FILES=[
