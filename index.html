@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F5F7F9">
 <title>ily Echo · 音频播放器</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* ============ ily Echo 纯音频播放器 · v5.0 ============
    三功能：播放 / 字幕 / 收藏。数据契约：data/L NN.json 句级对齐 + 收藏 + 播放位置。
@@ -37,20 +37,74 @@ a{color:var(--brand);text-decoration:none}
   align-items:center;justify-content:center;font-size:16px;color:#5F6B77}
 .ltop .backbtn{width:36px;height:36px;border-radius:12px;background:var(--pill);display:flex;
   align-items:center;justify-content:center;font-size:22px;line-height:1;color:#5F6B77;flex:0 0 auto}
-/* 书架页 */
-.shelf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:24px 22px calc(110px + env(safe-area-inset-bottom,0px))}
-.sbook{display:flex;flex-direction:column;align-items:center;gap:11px}
-.sbook .bk{width:100%;aspect-ratio:439/618;position:relative;border-radius:4px 12px 12px 4px;overflow:hidden;
-  background:#DDE3E8;box-shadow:4px 10px 22px rgba(27,39,51,.24),inset 6px 0 9px rgba(0,0,0,.18);
+/* ============ 书架页（参考：书架大标题 + 继续学习卡 + 书封面网格） ============ */
+.shelf-scroll{flex:1 1 0;min-height:0;overflow-y:auto;padding:0 16px calc(110px + env(safe-area-inset-bottom,0px));
+  -webkit-overflow-scrolling:touch}
+.shelf-title{font-size:28px;font-weight:700;letter-spacing:.5px;padding:8px 6px 18px}
+/* 继续学习大卡 */
+.cont-card{background:var(--card);border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;
+  margin-bottom:18px;box-shadow:0 4px 18px rgba(27,39,51,.06)}
+.cont-card .ccv{width:74px;height:104px;border-radius:4px 8px 8px 4px;overflow:hidden;flex:0 0 auto;
+  box-shadow:2px 4px 12px rgba(27,39,51,.2),inset 4px 0 6px rgba(0,0,0,.15)}
+.cont-card .ccv img{width:100%;height:100%;object-fit:cover;display:block}
+.cont-card .cm{flex:1;min-width:0}
+.cont-card .cm b{font-size:17px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cont-card .cm .cs{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cont-card .cgo{margin-top:14px;background:#1B2733;color:#fff;font-size:13px;font-weight:500;
+  padding:9px 20px;border-radius:999px}
+/* 书封面网格（3 列） */
+.shelf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sbook{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.sbook .bk{width:100%;aspect-ratio:439/618;position:relative;border-radius:4px 10px 10px 4px;overflow:hidden;
+  background:#DDE3E8;box-shadow:3px 7px 16px rgba(27,39,51,.2),inset 5px 0 8px rgba(0,0,0,.16);
   transition:transform .18s}
 .sbook:active .bk{transform:scale(.96)}
 .sbook .bk img{width:100%;height:100%;object-fit:cover;display:block}
 .sbook .bk .soon{position:absolute;inset:0;background:rgba(27,39,51,.46);display:flex;align-items:center;
-  justify-content:center;color:#fff;font-size:14px;font-weight:600;letter-spacing:1px}
-.sbook .bk .badge{position:absolute;left:0;top:0;background:var(--brand);color:#fff;font-size:11px;
-  padding:4px 10px;border-radius:0 0 10px 0}
-.sbook .bt{font-size:15px;font-weight:600;text-align:center}
-.sbook .bs{font-size:12px;color:var(--sub);text-align:center}
+  justify-content:center;color:#fff;font-size:12px;font-weight:600;letter-spacing:1px}
+.sbook .bt{font-size:13px;font-weight:600;text-align:left;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.sbook .bs{font-size:11px;color:var(--sub);text-align:left}
+
+/* ============ 专辑详情页（参考：专辑头 + 操作三按钮 + 节目/详情 + 节目列表） ============ */
+.album-head{padding:10px 18px 18px;display:flex;gap:16px;align-items:flex-start}
+.album-head .acv{width:112px;height:158px;border-radius:6px 12px 12px 6px;overflow:hidden;flex:0 0 auto;
+  box-shadow:3px 8px 18px rgba(27,39,51,.22),inset 5px 0 8px rgba(0,0,0,.15)}
+.album-head .acv img{width:100%;height:100%;object-fit:cover;display:block}
+.album-head .am{flex:1;min-width:0;padding-top:4px}
+.album-head .am b{font-size:19px;font-weight:600;display:block;line-height:1.35}
+.album-head .am .upd{font-size:12px;color:var(--sub);margin-top:8px}
+.album-head .am .tag{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:999px;
+  background:var(--pill);color:#5F6B77;font-size:12px}
+.album-acts{display:flex;border-top:1px solid var(--line);border-bottom:8px solid #EEF1F4;padding:14px 0}
+.album-acts button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+.album-acts .ai{width:44px;height:44px;border-radius:50%;background:var(--pill);display:flex;
+  align-items:center;justify-content:center;font-size:19px;color:var(--brand)}
+.album-acts button.on .ai{background:#E1F5EE}
+.album-tabs{display:flex;padding:0 18px;border-bottom:1px solid var(--line);gap:28px}
+.album-tabs button{padding:13px 2px;font-size:15px;color:var(--sub);position:relative}
+.album-tabs button.on{color:var(--brand);font-weight:600}
+.album-tabs button.on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:var(--brand);border-radius:2px}
+.ep-tools{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px;font-size:13px;color:#3C4A57}
+.ep-tools .et-l{display:flex;align-items:center;gap:8px;font-weight:500}
+.ep-tools .et-l .playall{width:24px;height:24px;border-radius:50%;border:1.5px solid #8A94A0;
+  display:inline-flex;align-items:center;justify-content:center;font-size:10px;padding-left:1px}
+.ep-tools .et-r{display:flex;gap:16px;color:#5F6B77}
+.ep-row{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid #F0F3F6}
+.ep-row .eno{width:28px;text-align:center;font-size:14px;color:#9AA6B2;flex:0 0 auto}
+.ep-row .em{flex:1;min-width:0}
+.ep-row .em b{font-size:15px;font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-row .em div{font-size:12px;color:var(--sub);margin-top:4px;display:flex;align-items:center;gap:6px}
+.ep-row .em .plays{display:inline-flex;align-items:center;gap:3px}
+.ep-row .edur{font-size:12px;color:#9AA6B2;flex:0 0 auto}
+.ep-row .star{font-size:19px;color:#C6CDD4;padding:4px;flex:0 0 auto}
+.ep-row .star.on{color:var(--fav)}
+.ep-row.now .em b{color:var(--brand)}
+.ep-detail{padding:22px 20px;font-size:14px;color:#5F6B77;line-height:1.9}
+.ep-detail h3{font-size:15px;color:var(--ink);margin:4px 0 8px}
+.ep-empty{padding:44px 0;text-align:center;color:var(--sub);font-size:14px}
 .qbar{margin:4px 18px 8px;display:none;align-items:center;gap:8px;background:var(--pill);
   border-radius:12px;padding:9px 14px}
 .qbar.on{display:flex}
@@ -183,6 +237,9 @@ const P={
   last:store.get('last',0),
   opts:store.get('opts',{loop:true,sub:'bi'}),  /* sub: bi/en/zh */
   dlMeta:store.get('dlmeta',{}),    /* {cid:{done:1,at}} */
+  subs:store.get('subs',[]),        /* 订阅的专辑 [cid,...] */
+  albumTab:'eps',                   /* eps / detail */
+  desc:false,                       /* 节目倒序 */
 };
 const FAVC=['linear-gradient(135deg,#0B8A5F,#12B27B)','linear-gradient(135deg,#3C6CA8,#5E93CB)',
   'linear-gradient(135deg,#B5752B,#D99A45)','linear-gradient(135deg,#7C4DA8,#A379D6)',
@@ -242,57 +299,95 @@ addEventListener('hashchange',()=>{
   route();
 });
 
-/* ================= 书架页 ================= */
+/* ================= 书架页（参考：书架大标题 + 继续学习卡 + 书封面网格） ================= */
 function renderShelf(){
   document.body.classList.remove('playing');
+  const t=P.last?(_titleCache[P.last]||{}):{};
+  const cb=SHELF.find(b=>b.ready)||SHELF[0];
   $('#app').innerHTML=`<div class="page">
-    <div class="ltop"><h1>ily <em>Echo</em></h1></div>
-    <div class="shelf-grid">
-      ${SHELF.map(b=>`<div class="sbook" ${b.ready?`data-act="book" data-c="${b.id}"`:'data-act="soon"'}>
-        <div class="bk"><img src="${b.cover}" alt="${b.name}">
-          ${b.ready?`<span class="badge">${b.lessons} 课</span>`:'<span class="soon">制作中</span>'}
-        </div>
-        <div class="bt">${b.name}</div>
-        <div class="bs">${b.ready?b.lessons+' 课 · 点击进入':'敬请期待'}</div>
-      </div>`).join('')}
+    <div class="shelf-scroll">
+      <div class="shelf-title">书架</div>
+      ${P.last?`<div class="cont-card" data-act="open" data-no="${P.last}">
+        <div class="ccv"><img src="${cb.cover}" alt=""></div>
+        <div class="cm"><b>${cb.name}</b>
+          <div class="cs">上次听到 L${pad2(P.last)} ${esc(t.en||'')}</div>
+          <button class="cgo">继续播放</button></div>
+      </div>`:''}
+      <div class="shelf-grid">
+        ${SHELF.map(b=>`<div class="sbook" ${b.ready?`data-act="book" data-c="${b.id}"`:'data-act="soon"'}>
+          <div class="bk"><img src="${b.cover}" alt="${b.name}">
+            ${b.ready?'':'<span class="soon">制作中</span>'}
+          </div>
+          <div class="bt">${b.name}</div>
+          <div class="bs">${b.ready?b.lessons+' 课':'敬请期待'}</div>
+        </div>`).join('')}
+      </div>
     </div>
     ${P.last?miniBar():''}
   </div>`;
+  if(P.last) fillTitles([{no:P.last}]);
 }
 
-/* ================= 目录页（单本书 96 课） ================= */
+/* ================= 专辑详情页（参考：专辑头 + 三按钮 + 节目/详情 + 节目列表） ================= */
 const curCid=()=>location.hash.startsWith('#/list')
   ?(new URLSearchParams(location.hash.split('?')[1]||'')).get('c')||'nce2':'nce2';
 async function renderList(cid){
   document.body.classList.remove('playing');
   const book=BOOKS.find(b=>b.id===cid)||BOOKS[0];
   if(!book) return renderShelf();
+  const cover=COVER[book.id]||SHELF[0]?.cover||'covers/nce2_book.jpg';
   const favs=favSet();
   const q=(P.q||'').trim().toLowerCase();
+  const subTab=P.albumTab==='detail'?'detail':'eps';
   let rows=LESSONS.filter(l=>l.cid===book.id);
   if(P.tab==='fav') rows=rows.filter(l=>favs.has(l.no));
   if(q) rows=rows.filter(l=>(((_titleCache[l.no]||{}).en||'')+((_titleCache[l.no]||{}).zh||'')).toLowerCase().includes(q)
     ||String(l.no).includes(q));
+  if(P.desc) rows=rows.slice().reverse();
+  const subs=P.subs||[];
   $('#app').innerHTML=`<div class="page">
     <div class="ltop"><button class="backbtn" data-act="shelf">‹</button>
-      <h1>${book.name}</h1><button class="qbtn" data-act="qtoggle">⌕</button></div>
+      <h1>专辑</h1><button class="qbtn" data-act="qtoggle">⌕</button></div>
     <div class="qbar${q?' on':''}"><input id="qin" placeholder="搜索课名 / 中文 / 课号" value="${(P.q||'').replace(/"/g,'&quot;')}"><button data-act="qclear" style="color:var(--sub)">✕</button></div>
-    <div class="tabs">
-      <button class="${P.tab==='all'?'on':''}" data-act="tab" data-v="all">全部 ${book.lessons}</button>
-      <button class="${P.tab==='fav'?'on':''}" data-act="tab" data-v="fav">收藏 ★</button>
-    </div>
-    <div class="llist">
-      <div class="bookhead"><span>${book.lessons} 课 · 点击课名开始播放</span>
-        <button class="dlbtn ${P.dlMeta[book.id]?'done':''}" data-act="dl" data-c="${book.id}">
-        ${P.dlMeta[book.id]?'已离线 ✓':'下载离线'}</button></div>
-      ${rows.map(l=>{const t=_titleCache[l.no]||{};
-        return `<div class="lcard" data-act="open" data-no="${l.no}">
-        <div class="cv" style="background:${FAVC[l.no%FAVC.length]}"><span>${pad2(l.no)}</span></div>
-        <div class="meta"><b data-t="en${l.no}">${t.en||'L'+pad2(l.no)}</b>
-          <div data-t="zh${l.no}">${t.zh?(t.zh+' · '+(t.dur?fmtDur(t.dur):'')):''}</div></div>
-        <button class="star ${favs.has(l.no)?'on':''}" data-act="fav" data-no="${l.no}">
-          ${favs.has(l.no)?'★':'☆'}</button></div>`;}).join('')}
-      ${rows.length?'':'<div class="lempty">'+(P.tab==='fav'?'还没有收藏，去全部列表点亮 ☆':'没有匹配的课')+'</div>'}
+    <div class="shelf-scroll" style="padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))">
+      <div class="album-head">
+        <div class="acv"><img src="${cover}" alt="${book.name}"></div>
+        <div class="am"><b>${book.name}</b>
+          <div class="upd">${book.lessons} 课 · 更新完成</div>
+          <span class="tag">英语听力</span></div>
+      </div>
+      <div class="album-acts">
+        <button data-act="asub" data-c="${book.id}" class="${subs.includes(book.id)?'on':''}">
+          <span class="ai">${subs.includes(book.id)?'✓':'+'}</span>${subs.includes(book.id)?'已订阅':'订阅'}</button>
+        <button data-act="share" data-c="${book.id}"><span class="ai">↥</span>分享</button>
+        <button data-act="dl" data-c="${book.id}" class="${P.dlMeta[book.id]?'on':''}">
+          <span class="ai">${P.dlMeta[book.id]?'✓':'↓'}</span>${P.dlMeta[book.id]?'已离线':'下载'}</button>
+      </div>
+      <div class="album-tabs">
+        <button class="${subTab==='eps'?'on':''}" data-act="albtab" data-v="eps">节目 (${book.lessons})</button>
+        <button class="${subTab==='detail'?'on':''}" data-act="albtab" data-v="detail">详情</button>
+      </div>
+      ${subTab==='eps'?`
+        <div class="ep-tools">
+          <div class="et-l" data-act="playall"><span class="playall">▶</span>全部播放</div>
+          <div class="et-r"><span data-act="desc">≡ ${P.desc?'正序':'倒序'}</span>
+            <span data-act="sel">☷ ${P.tab==='fav'?'收藏':'选集'}</span></div>
+        </div>
+        ${rows.map(l=>{const t=_titleCache[l.no]||{};
+          return `<div class="ep-row${P.last===l.no?' now':''}" data-act="open" data-no="${l.no}">
+            <div class="eno">${pad2(l.no)}</div>
+            <div class="em"><b data-t="en${l.no}">${t.en||'L'+pad2(l.no)}</b>
+              <div><span class="plays">♡ 逐句精听</span><span data-t="zh${l.no}">${t.zh||''}</span></div></div>
+            <div class="edur" data-t="dur${l.no}">${t.dur?fmtDur(t.dur):''}</div>
+            <button class="star ${favs.has(l.no)?'on':''}" data-act="fav" data-no="${l.no}">
+              ${favs.has(l.no)?'★':'☆'}</button></div>`;}).join('')}
+        ${rows.length?'':'<div class="ep-empty">'+(P.tab==='fav'?'还没有收藏，点亮 ☆':'没有匹配的课')+'</div>'}
+      `:`
+        <div class="ep-detail"><h3>${book.name}</h3>
+          <p>共 ${book.lessons} 课，配套音频与逐句中英字幕。</p>
+          <p>支持单句循环、歌词逐句高亮与点击跳转、整册离线下载，锁屏可继续播放。</p>
+          <p style="margin-top:16px;color:var(--faint);font-size:12px">ily Echo · 纯音频播放器</p></div>
+      `}
     </div>
     ${P.last?miniBar():''}
   </div>`;
@@ -317,7 +412,8 @@ async function fillTitles(rows){
 function paintTitle(no){
   const t=_titleCache[no]; if(!t) return;
   document.querySelectorAll(`[data-t="en${no}"]`).forEach(e=>e.textContent=t.en);
-  document.querySelectorAll(`[data-t="zh${no}"]`).forEach(e=>e.textContent=(t.zh?t.zh+' · ':'')+fmtDur(t.dur));
+  document.querySelectorAll(`[data-t="zh${no}"]`).forEach(e=>e.textContent=t.zh||'');
+  document.querySelectorAll(`[data-t="dur${no}"]`).forEach(e=>e.textContent=t.dur?fmtDur(t.dur):'');
 }
 
 /* ================= 播放页 ================= */
@@ -552,8 +648,10 @@ async function audioCachedKeys(){
 }
 async function downloadBook(cid){
   const b=BOOKS.find(x=>x.id===cid); if(!b) return;
-  const btn=document.querySelector(`.dlbtn[data-c="${cid}"]`);
-  if(btn){ btn.classList.add('busy'); btn.textContent='准备…'; }
+  const btn=document.querySelector(`.album-acts [data-act=dl][data-c="${cid}"]`);
+  const setTxt=(b,t)=>{ if(!b) return; const s=b.querySelector('.ai');
+    if(s&&s.nextSibling) s.nextSibling.textContent=t; else b.textContent=t; };
+  if(btn){ btn.classList.add('on'); setTxt(btn,'准备…'); }
   const c=await audioCache();
   let done=0;
   for(let n=1;n<=b.lessons;n++){
@@ -562,11 +660,11 @@ async function downloadBook(cid){
       const hit=await c.match(url);
       if(!hit){ const r=await fetch(url); if(r.ok) await c.put(url,r.clone()); }
       done++;
-      if(btn&&n%12===0) btn.textContent='下载 '+done+'/'+b.lessons;
+      if(btn&&n%12===0) setTxt(btn,'下载 '+done+'/'+b.lessons);
     }catch(e){ continue; }
   }
   P.dlMeta[cid]={done:1,at:Date.now()}; store.set('dlmeta',P.dlMeta);
-  if(btn){ btn.classList.remove('busy'); btn.classList.add('done'); btn.textContent='已离线 ✓'; }
+  if(btn){ btn.classList.remove('on'); btn.classList.add('on'); setTxt(btn,'已离线'); const ic=btn.querySelector('.ai'); if(ic) ic.textContent='✓'; }
   toast('「'+b.name+'」已可离线播放');
 }
 let _toastT=null;
@@ -629,6 +727,23 @@ document.addEventListener('click',async e=>{
     document.querySelectorAll('.optrow [data-act=sub]').forEach(b=>b.classList.toggle('on',b.dataset.v===P.opts.sub)); }
   else if(act==='mtoggle'){ togglePlay(); }
   else if(act==='dl'){ downloadBook(el.dataset.c); }
+  else if(act==='asub'){
+    const cid=el.dataset.c, i=P.subs.indexOf(cid);
+    if(i>=0) P.subs.splice(i,1); else P.subs.push(cid);
+    store.set('subs',P.subs); renderList(curCid());
+  }
+  else if(act==='share'){
+    const url=location.href.split('#')[0]+'#/list?c='+el.dataset.c;
+    try{
+      if(navigator.share) await navigator.share({title:'ily Echo 音频播放器',url});
+      else if(navigator.clipboard){ await navigator.clipboard.writeText(url); toast('已复制链接，可发给朋友'); }
+      else toast(url);
+    }catch(err){}
+  }
+  else if(act==='albtab'){ P.albumTab=el.dataset.v; renderList(curCid()); }
+  else if(act==='playall'){ location.hash='#/play?n=1'; }
+  else if(act==='desc'){ P.desc=!P.desc; renderList(curCid()); }
+  else if(act==='sel'){ P.tab=P.tab==='fav'?'all':'fav'; store.set('tab',P.tab); renderList(curCid()); }
 });
 /* 搜索输入 */
 document.addEventListener('input',e=>{
