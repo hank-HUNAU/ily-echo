@@ -3,12 +3,13 @@
    关键：media element seek 依赖 HTTP Range——缓存命中的音频响应必须手工切片成 206，
    否则离线播放无法定位（本地无 Range 的 SimpleHTTPRequestHandler 已实测假阴性）。
    完整版应用（两段流程/排程/复习）回溯：git tag v4.3-full。 */
-const SHELL='pe-shell-v5';
+const SHELL='pe-shell-v5.1';
 const DATA='pe-data-v5';
 const AUDIO='pe-audio-v5';
 const SHELL_FILES=[
   './','./index.html','./install.html','./manifest.json',
   './icon-192.png','./icon-512.png',
+  './covers/nce2_book.jpg','./covers/nce1_book.jpg',
   /* data JSON 很小（~1MB 总量），install 一次预缓存——页面首载即离线可用，
      否则 SW 接管前的请求直连网络不入缓存（实测 96 缺 3、catalog 全缺） */
   './catalog.json',

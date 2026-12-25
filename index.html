@@ -35,6 +35,22 @@ a{color:var(--brand);text-decoration:none}
 .ltop h1 em{font-style:normal;color:var(--brand)}
 .ltop .qbtn{width:36px;height:36px;border-radius:12px;background:var(--pill);display:flex;
   align-items:center;justify-content:center;font-size:16px;color:#5F6B77}
+.ltop .backbtn{width:36px;height:36px;border-radius:12px;background:var(--pill);display:flex;
+  align-items:center;justify-content:center;font-size:22px;line-height:1;color:#5F6B77;flex:0 0 auto}
+/* 书架页 */
+.shelf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:24px 22px calc(110px + env(safe-area-inset-bottom,0px))}
+.sbook{display:flex;flex-direction:column;align-items:center;gap:11px}
+.sbook .bk{width:100%;aspect-ratio:439/618;position:relative;border-radius:4px 12px 12px 4px;overflow:hidden;
+  background:#DDE3E8;box-shadow:4px 10px 22px rgba(27,39,51,.24),inset 6px 0 9px rgba(0,0,0,.18);
+  transition:transform .18s}
+.sbook:active .bk{transform:scale(.96)}
+.sbook .bk img{width:100%;height:100%;object-fit:cover;display:block}
+.sbook .bk .soon{position:absolute;inset:0;background:rgba(27,39,51,.46);display:flex;align-items:center;
+  justify-content:center;color:#fff;font-size:14px;font-weight:600;letter-spacing:1px}
+.sbook .bk .badge{position:absolute;left:0;top:0;background:var(--brand);color:#fff;font-size:11px;
+  padding:4px 10px;border-radius:0 0 10px 0}
+.sbook .bt{font-size:15px;font-weight:600;text-align:center}
+.sbook .bs{font-size:12px;color:var(--sub);text-align:center}
 .qbar{margin:4px 18px 8px;display:none;align-items:center;gap:8px;background:var(--pill);
   border-radius:12px;padding:9px 14px}
 .qbar.on{display:flex}
@@ -47,7 +63,7 @@ a{color:var(--brand);text-decoration:none}
 /* 课本组头 */
 .bookhead{display:flex;align-items:center;gap:10px;padding:16px 4px 8px}
 .bookhead b{font-size:16px;flex:1}
-.bookhead span{font-size:12px;color:var(--sub)}
+.bookhead span{font-size:12px;color:var(--sub);flex:1}
 .dlbtn{font-size:12px;padding:6px 12px;border-radius:999px;background:var(--pill);color:#5F6B77}
 .dlbtn.busy{background:#FFF3DC;color:#B5752B}
 .dlbtn.done{background:#E1F5EE;color:var(--brand)}
@@ -156,7 +172,9 @@ const store={
   set(k,v){localStorage.setItem(LS+k,JSON.stringify(v));}
 };
 let BOOKS=[];            /* ready 课本 [{id,name,lessons}] */
+let SHELF=[];            /* 书架展示 [{id,name,cover,ready,lessons}] */
 let LESSONS=[];          /* 平铺课列表 [{no,cid,cname}] */
+const COVER={'nce2':'covers/nce2_book.jpg','nce1':'covers/nce1_book.jpg'};
 const P={
   tab:store.get('tab','all'),
   q:'',
@@ -179,11 +197,22 @@ const $=s=>document.querySelector(s);
 const _titleCache={};
 
 async function initData(){
+  let all=[];
   try{
     const cat=await (await fetch('catalog.json')).json();
-    BOOKS=(cat.courses||[]).filter(c=>c.ready);
+    all=cat.courses||[];
   }catch(e){ /* 离线或解析失败走兜底 */ }
+  if(!all.length) all=[
+    {id:'nce2',name:'新概念英语 2',lessons:96,ready:true},
+    {id:'nce1',name:'新概念英语 1',lessons:144,ready:false}
+  ];
+  BOOKS=all.filter(c=>c.ready);
   if(!BOOKS.length) BOOKS=[{id:'nce2',name:'新概念英语 2',lessons:96}];
+  /* 书架仅展示有封面映射的两本；nce2 可进 96 课，nce1 占位 */
+  SHELF=all.filter(c=>COVER[c.id]).map(c=>{
+    const bk=BOOKS.find(b=>b.id===c.id);
+    return {id:c.id,name:c.name,cover:COVER[c.id],ready:!!bk,lessons:bk?(bk.lessons||96):(c.lessons||144)};
+  });
   LESSONS=[];
   for(const b of BOOKS){
     for(let n=1;n<=(b.lessons||96);n++){
@@ -199,51 +228,70 @@ async function lessonMeta(no){
 /* ================= 路由 ================= */
 const CUR={no:0,data:null,si:1,playing:false,loop:true,raf:null,view:'cover',manualUntil:0};
 function route(){
-  const h=location.hash||'#/list';
+  const h=location.hash||'#/shelf';
   if(h.startsWith('#/play')){
     const n=+(new URLSearchParams(h.split('?')[1]||'')).get('n')||P.last||1;
     renderPlay(n);
-  }else renderList();
+  }else if(h.startsWith('#/list')){
+    const c=new URLSearchParams(h.split('?')[1]||'').get('c')||'nce2';
+    renderList(c);
+  }else renderShelf();
 }
 addEventListener('hashchange',()=>{
   if(!location.hash.startsWith('#/play')){ AU.pause(); CUR.playing=false; }
   route();
 });
 
-/* ================= 列表页 ================= */
-async function renderList(){
+/* ================= 书架页 ================= */
+function renderShelf(){
   document.body.classList.remove('playing');
+  $('#app').innerHTML=`<div class="page">
+    <div class="ltop"><h1>ily <em>Echo</em></h1></div>
+    <div class="shelf-grid">
+      ${SHELF.map(b=>`<div class="sbook" ${b.ready?`data-act="book" data-c="${b.id}"`:'data-act="soon"'}>
+        <div class="bk"><img src="${b.cover}" alt="${b.name}">
+          ${b.ready?`<span class="badge">${b.lessons} 课</span>`:'<span class="soon">制作中</span>'}
+        </div>
+        <div class="bt">${b.name}</div>
+        <div class="bs">${b.ready?b.lessons+' 课 · 点击进入':'敬请期待'}</div>
+      </div>`).join('')}
+    </div>
+    ${P.last?miniBar():''}
+  </div>`;
+}
+
+/* ================= 目录页（单本书 96 课） ================= */
+const curCid=()=>location.hash.startsWith('#/list')
+  ?(new URLSearchParams(location.hash.split('?')[1]||'')).get('c')||'nce2':'nce2';
+async function renderList(cid){
+  document.body.classList.remove('playing');
+  const book=BOOKS.find(b=>b.id===cid)||BOOKS[0];
+  if(!book) return renderShelf();
   const favs=favSet();
   const q=(P.q||'').trim().toLowerCase();
-  let rows=LESSONS;
+  let rows=LESSONS.filter(l=>l.cid===book.id);
   if(P.tab==='fav') rows=rows.filter(l=>favs.has(l.no));
   if(q) rows=rows.filter(l=>(((_titleCache[l.no]||{}).en||'')+((_titleCache[l.no]||{}).zh||'')).toLowerCase().includes(q)
     ||String(l.no).includes(q));
-  const cacheKeys=await audioCachedKeys();
-  const groups=BOOKS.map(b=>{
-    const items=rows.filter(l=>l.cid===b.id);
-    return {b,items};
-  }).filter(g=>g.items.length);
   $('#app').innerHTML=`<div class="page">
-    <div class="ltop"><h1>ily <em>Echo</em></h1><button class="qbtn" data-act="qtoggle">⌕</button></div>
+    <div class="ltop"><button class="backbtn" data-act="shelf">‹</button>
+      <h1>${book.name}</h1><button class="qbtn" data-act="qtoggle">⌕</button></div>
     <div class="qbar${q?' on':''}"><input id="qin" placeholder="搜索课名 / 中文 / 课号" value="${(P.q||'').replace(/"/g,'&quot;')}"><button data-act="qclear" style="color:var(--sub)">✕</button></div>
     <div class="tabs">
-      <button class="${P.tab==='all'?'on':''}" data-act="tab" data-v="all">全部 ${LESSONS.length}</button>
-      <button class="${P.tab==='fav'?'on':''}" data-act="tab" data-v="fav">收藏 ★ ${P.fav.length}</button>
+      <button class="${P.tab==='all'?'on':''}" data-act="tab" data-v="all">全部 ${book.lessons}</button>
+      <button class="${P.tab==='fav'?'on':''}" data-act="tab" data-v="fav">收藏 ★</button>
     </div>
     <div class="llist">
-      ${groups.map(g=>`
-        <div class="bookhead"><b>${g.b.name}</b><span>${g.b.lessons} 课</span>
-          <button class="dlbtn ${P.dlMeta[g.b.id]?'done':''}" data-act="dl" data-c="${g.b.id}">
-          ${P.dlMeta[g.b.id]?'已离线 ✓':'下载离线'}</button></div>
-        ${g.items.map(l=>{const t=_titleCache[l.no]||{};
-          return `<div class="lcard" data-act="open" data-no="${l.no}">
-          <div class="cv" style="background:${FAVC[l.no%FAVC.length]}"><span>${pad2(l.no)}</span></div>
-          <div class="meta"><b data-t="en${l.no}">${t.en||'L'+pad2(l.no)}</b>
-            <div data-t="zh${l.no}">${t.zh?(t.zh+' · '+(t.dur?fmtDur(t.dur):'')):''}</div></div>
-          <button class="star ${favs.has(l.no)?'on':''}" data-act="fav" data-no="${l.no}">
-            ${favs.has(l.no)?'★':'☆'}</button></div>`;}).join('')}
-      `).join('')}
+      <div class="bookhead"><span>${book.lessons} 课 · 点击课名开始播放</span>
+        <button class="dlbtn ${P.dlMeta[book.id]?'done':''}" data-act="dl" data-c="${book.id}">
+        ${P.dlMeta[book.id]?'已离线 ✓':'下载离线'}</button></div>
+      ${rows.map(l=>{const t=_titleCache[l.no]||{};
+        return `<div class="lcard" data-act="open" data-no="${l.no}">
+        <div class="cv" style="background:${FAVC[l.no%FAVC.length]}"><span>${pad2(l.no)}</span></div>
+        <div class="meta"><b data-t="en${l.no}">${t.en||'L'+pad2(l.no)}</b>
+          <div data-t="zh${l.no}">${t.zh?(t.zh+' · '+(t.dur?fmtDur(t.dur):'')):''}</div></div>
+        <button class="star ${favs.has(l.no)?'on':''}" data-act="fav" data-no="${l.no}">
+          ${favs.has(l.no)?'★':'☆'}</button></div>`;}).join('')}
       ${rows.length?'':'<div class="lempty">'+(P.tab==='fav'?'还没有收藏，去全部列表点亮 ☆':'没有匹配的课')+'</div>'}
     </div>
     ${P.last?miniBar():''}
@@ -552,17 +600,23 @@ document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-act]'); if(!el) return;
   const act=el.dataset.act;
   if(act==='open'){ location.hash='#/play?n='+el.dataset.no; }
-  else if(act==='back'){ location.hash='#/list'; }
-  else if(act==='tab'){ P.tab=el.dataset.v; store.set('tab',P.tab); renderList(); }
+  else if(act==='book'){ P.tab='all'; store.set('tab','all'); P.q=''; location.hash='#/list?c='+el.dataset.c; }
+  else if(act==='shelf'){ location.hash='#/shelf'; }
+  else if(act==='soon'){ /* nce1 占位，暂不可进 */ }
+  else if(act==='back'){
+    const l=LESSONS.find(x=>x.no===CUR.no);
+    location.hash='#/list?c='+(l?l.cid:'nce2');
+  }
+  else if(act==='tab'){ P.tab=el.dataset.v; store.set('tab',P.tab); renderList(curCid()); }
   else if(act==='qtoggle'){ const b=$('.qbar'); b.classList.toggle('on'); if(b.classList.contains('on')) $('#qin').focus(); }
-  else if(act==='qclear'){ P.q=''; renderList(); }
+  else if(act==='qclear'){ P.q=''; renderList(curCid()); }
   else if(act==='fav'){
     const no=+el.dataset.no;
     const i=P.fav.indexOf(no);
     if(i>=0) P.fav.splice(i,1); else P.fav.push(no);
     saveFav();
     if(document.body.classList.contains('playing')) renderPlay(no);
-    else renderList();
+    else renderList(curCid());
   }
   else if(act==='toggle'){ togglePlay(); }
   else if(act==='prev'){ sentStep(-1); }
@@ -579,7 +633,7 @@ document.addEventListener('click',async e=>{
 /* 搜索输入 */
 document.addEventListener('input',e=>{
   if(e.target.id==='qin'){ P.q=e.target.value;
-    clearTimeout(P._qt); P._qt=setTimeout(()=>renderList(),250); }
+    clearTimeout(P._qt); P._qt=setTimeout(()=>renderList(curCid()),250); }
 });
 /* 键盘（桌面） */
 document.addEventListener('keydown',e=>{
