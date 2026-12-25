@@ -1,23 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8B7BF7"/>
-      <stop offset="0.55" stop-color="#6B8CF8"/>
-      <stop offset="1" stop-color="#2F9EFF"/>
-    </linearGradient>
-  </defs>
-  <!-- 圆角方形底 -->
-  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
-  <!-- 耳机头梁 -->
-  <path d="M138 258 A118 118 0 0 1 374 258" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
-  <!-- 左右耳罩 -->
-  <rect x="116" y="240" width="52" height="96" rx="26" fill="#FFFFFF"/>
-  <rect x="344" y="240" width="52" height="96" rx="26" fill="#FFFFFF"/>
-  <!-- 翻开的书（在耳机内，左右两页，底部中间 V 形书脊） -->
-  <path d="M182 186 C210 178 238 182 256 196 C274 182 302 178 330 186
-           L330 286 C302 278 274 282 256 298 C238 282 210 278 182 286 Z" fill="#FFFFFF"/>
-  <!-- 书页中缝 -->
-  <path d="M256 196 L256 298" fill="none" stroke="#6B8CF8" stroke-width="6" stroke-linecap="round" opacity=".55"/>
-  <!-- 底部弧线（声波 / 书下缘） -->
-  <path d="M78 366 Q256 312 434 366" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
+  <!-- 橙红圆底 #E87864 -->
+  <circle cx="256" cy="256" r="256" fill="#E87864"/>
+  <!-- 白色耳机头梁 -->
+  <path d="M168 286 A88 138 0 0 1 344 286" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+  <!-- 黄色耳垫圆 #F8C955（在耳罩外侧） -->
+  <circle cx="132" cy="330" r="50" fill="#F8C955"/>
+  <circle cx="380" cy="330" r="50" fill="#F8C955"/>
+  <!-- 深蓝耳罩 #2E4056 -->
+  <rect x="150" y="256" width="48" height="146" rx="24" fill="#2E4056"/>
+  <rect x="314" y="256" width="48" height="146" rx="24" fill="#2E4056"/>
+  <!-- 翻开的书（参考图2 的分栏格栅元素，用整体配色：白页 + 深蓝格栅） -->
+  <g>
+    <path d="M256 236 C236 226 216 226 200 230 L200 336 C216 332 236 334 256 346 Z" fill="#FFFFFF"/>
+    <path d="M256 236 C276 226 296 226 312 230 L312 336 C296 332 276 334 256 346 Z" fill="#FFFFFF"/>
+    <g stroke="#2E4056" stroke-width="3" stroke-linecap="round" opacity=".92">
+      <!-- 左页竖分栏 -->
+      <line x1="219" y1="231" x2="219" y2="332"/>
+      <line x1="237" y1="230" x2="237" y2="336"/>
+      <!-- 右页竖分栏 -->
+      <line x1="275" y1="230" x2="275" y2="336"/>
+      <line x1="293" y1="231" x2="293" y2="332"/>
+      <!-- 横格线 -->
+      <line x1="204" y1="256" x2="250" y2="256"/>
+      <line x1="204" y1="282" x2="250" y2="282"/>
+      <line x1="204" y1="308" x2="250" y2="308"/>
+      <line x1="262" y1="256" x2="308" y2="256"/>
+      <line x1="262" y1="282" x2="308" y2="282"/>
+      <line x1="262" y1="308" x2="308" y2="308"/>
+    </g>
+    <!-- 书脊 -->
+    <line x1="256" y1="236" x2="256" y2="346" stroke="#2E4056" stroke-width="4" stroke-linecap="round"/>
+  </g>
 </svg>
